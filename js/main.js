@@ -49,7 +49,7 @@ years($('#years'));
 const rows = [...works.map((w, i) => ({ ...w, i })), ...others].sort((a, b) => (a.year || '9').localeCompare(b.year || '9'));
 $('#catalogue').innerHTML = rows.map(w => `<tr><td>${two(ar(w.year || ''), w.year || '')}</td><th scope="row"><a href="${w.to || '#works'}" ${w.i >= 0 ? `data-work="${w.i}"` : ''}>${two(w.ar, w.en)}</a></th><td>${two(w.mar, w.men)}</td></tr>`).join('');
 document.querySelectorAll('[data-work]').forEach(x => { x.onclick = e => { if (gallery) { e.preventDefault(); gallery.go(+x.dataset.work); } }; });
-const SA4 = ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'], SA3 = ['CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/'], BY4 = ['CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/'], PD = ['Public domain'];
+const SA4 = ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'], SA3 = ['CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/'], BY4 = ['CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/'], PD = ['Public domain'], CC0 = ['CC0', 'https://creativecommons.org/publicdomain/zero/1.0/'];
 const file = n => 'https://commons.wikimedia.org/wiki/' + n;
 const photos = [
   ['متحف محمود مختار، القاعات وتسع قطع', 'Mahmoud Mokhtar Museum, rooms and nine pieces', 'Amr F. Nagy', SA4, file('Category:Mahmoud_Mokhtar_museum')],
@@ -64,7 +64,10 @@ const photos = [
   ['عروس النيل', 'Bride of the Nile', 'Wikimedia Commons', PD, works.find(w => w.id === 'bride').src],
   ['قاعة الذكريات وباب المتحف وواجهته', 'Memorial room, door and façade of the museum', 'Mohamed shokry algarnosy', SA4, file('File:متحف_محمود_مختار4653_16.jpg')],
   ['مختار في مرسمه، و«نهضة مصر» أثناء النحت', 'Mokhtar in his studio, and Egypt’s Awakening being carved', 'Wikimedia', PD, 'https://uk.wikipedia.org/wiki/Файл:Махмуд_Мухтар.jpg'],
-  ['التسجيل الصوتي: منيرة المهدية، نحو ١٩١٤', 'Recording: Munira al-Mahdiyya, about 1914', 'Baidaphon', PD, file('File:Aldahre_Kata_Awsali_(c._1914).ogg')],
+  ['التسجيل الموسيقي: بشرف حجاز، ١٩٣١', 'Recording: Bashraf in maqam Hijaz, 1931', 'Odeon, Musik des Orients', PD, file('File:Baschrav_Kuzum_Maqam_Hijaz_part_1_(1931).ogg')],
+  ['صالون الفنانين الفرنسيين، ١٩٢٠', 'Salon des Artistes Français, 1920', 'Auguste Léon, Musée Albert-Kahn', CC0, file('File:Le_Salon_des_artistes_français_au_Grand_Palais,_la_sculpture_-_A21454X.jpg')],
+  ['ميدالية الصالون، ١٩٠١', 'Medal of the Salon, 1901', 'Daniel Dupuis, Smithsonian American Art Museum', CC0, file('File:Société_des_Artistes_Français,_Salon_de_1901,_Médaille_de_2me_Classe_Peinture_Awarded_to_Mr._H._Hartwich_SAAM-1970.215_3.jpg')],
+  ['قاعة برنهايم جون، نحو ١٩١٠', 'Bernheim-Jeune gallery, about 1910', 'Wikimedia Commons', PD, file('File:Bernheim_Jeune,_Paris,_1910.jpg')],
   ['صورة مختار', 'Portrait of Mokhtar', 'Wikimedia Commons', PD, file('File:Mahmoud_Mokhtar.jpg')],
 ];
 $('#credits').innerHTML = photos.map(([a, e, by, l, src]) => `<li><a href="${src}">${two(a, e)}</a>, <bdi>${by}</bdi>, <bdi>${l[1] ? `<a href="${l[1]}">${l[0]}</a>` : two('ملكية عامة', l[0])}</bdi></li>`).join('');

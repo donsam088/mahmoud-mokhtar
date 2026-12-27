@@ -1,4 +1,5 @@
-// Scene 1: a block of Aswan granite. Dragging carves his name; scrolling finishes the work.
+// Scene 1: a block of Aswan granite. A few scratches show that someone is inside; the visitor's hand uncovers the rest.
+// Once most of him is out, or the visitor scrolls on, the stone falls away by itself.
 import { context, program, texture, bind, fit, whileVisible, progress, still, image, NOISE } from './gl.js';
 
 const HEAD = 'precision highp float;varying vec2 v;uniform float A;' + NOISE;
@@ -29,6 +30,8 @@ for(int i=1;i<7;i++)o=max(o,ht(v+P.xy/a*float(i)*.006)-z-float(i)*.055);
 vec3 K=c*(vec3(.17,.18,.25)*(.6+z*.6)+vec3(1.35,1.24,1.12)*l*F*(1.-clamp(o*2.2,0.,.75)))+s*F;
 gl_FragColor=vec4(pow(K,vec3(.86)),1.);}`;
 
+const HINT_WIDE = [[.93, .17, .68, .43], [.84, .56, .72, .61], [.54, .60, .41, .73]], HINT_TALL = [[.86, .16, .20, .27], [.80, .50, .62, .57]];
+
 export async function stone(section, canvas) {
   const gl = context(canvas);
   if (!gl) { section.classList.add('flat'); return; }
@@ -40,7 +43,7 @@ export async function stone(section, canvas) {
   const t = text.getContext('2d'), m = mask.getContext('2d');
   const texT = texture(gl), texM = texture(gl), texH = texture(gl, null, gl.NEAREST), texC = texture(gl, null, gl.NEAREST);
   const fb = gl.createFramebuffer();
-  let W = 0, H = 0, dirty = true, swept = 0, ratio = 0;
+  let W = 0, H = 0, dirty = true, swept = 0, hinted = 0, finish = 0, art = null, ratio = 0;
 
   const upload = (tex, c) => { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); };
   function bake(p, tex) {
@@ -79,6 +82,21 @@ export async function stone(section, canvas) {
     }
     dirty = true;
   }
+  // The opening scratches: about a third of the picture, enough to make you want the rest.
+  function hint(to) {
+    const path = W < H ? HINT_TALL : HINT_WIDE, n = path.length * 14;
+    while (hinted < to * n) {
+      const [x0, y0, x1, y1] = path[Math.floor(hinted / 14)], k = hinted % 14 / 13; hinted++;
+      chip(W * (x0 + (x1 - x0) * k), H * (y0 + (y1 - y0) * k), Math.min(W, H) * (W < H ? .078 : .062));
+    }
+  }
+  // How much of his face and name is out of the stone, from 0 to 1.
+  function shown() {
+    const w = 128, h = Math.round(128 * H / W), read = c => { const k = document.createElement('canvas'); k.width = w; k.height = h; const g = k.getContext('2d'); g.drawImage(c, 0, 0, w, h); return g.getImageData(0, 0, w, h).data; };
+    art ||= read(text); const m = read(mask); let a = 0, b = 0;
+    for (let i = 0; i < m.length; i += 4) if (art[i] > 40) { a++; if (m[i] > 110) b++; }
+    return b / (a || 1);
+  }
   // Works from right to left, the way the name is written.
   function sweep(to) {
     const n = 150, step = 1 / n;
@@ -95,13 +113,13 @@ export async function stone(section, canvas) {
       ratio = a; W = a > 1 ? 1024 : Math.round(1024 * a); H = a > 1 ? Math.round(1024 / a) : 1024;
       for (const c of [text, mask]) { c.width = W; c.height = H; }
       m.fillStyle = '#000'; m.fillRect(0, 0, W, H);
-      const s = swept; swept = 0; sweep(s); letter();
+      const s = swept, o = hinted ? 1 : 0; swept = hinted = 0; art = null; if (o) hint(1); sweep(s); letter();
     }
     bake(bakeH, texH); bake(bakeC, texC); gl.viewport(0, 0, canvas.width, canvas.height); dirty = true;
   }
 
   const lamp = [.78, .78], aim = [.78, .78];
-  let last = null, touched = false, first = 0;
+  let last = null, touched = false, seen = 0, first = 0;
   function move(e, cut) {
     const r = canvas.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
     aim[0] = x; aim[1] = 1 - y; touched = true;
@@ -111,18 +129,22 @@ export async function stone(section, canvas) {
     for (let i = 1; i <= n; i++) chip((a[0] + (x - a[0]) * i / n) * W, (a[1] + (y - a[1]) * i / n) * H, Math.min(W, H) * .085);
     last = [x, y];
   }
+  canvas.addEventListener('pointerleave', () => { last = null; });
   canvas.addEventListener('pointerdown', e => { last = null; move(e, true); });
-  canvas.addEventListener('pointermove', e => move(e, e.buttons === 1));
-  addEventListener('pointerup', () => { last = null; });
+  canvas.addEventListener('pointermove', e => { move(e, e.buttons === 1 || e.pointerType === 'mouse' && hinted > 1); if (e.pointerType === 'mouse' && !(++seen % 40)) { const l = last; check(); last = l; } });
+  addEventListener('pointerup', check);
+  function check() { last = null; if (section.classList.contains('begun') && !finish && shown() > .72) finish = 1; }
+  section.shown = shown;
   addEventListener('resize', size);
-  size(); if (still) sweep(1);
+  size(); if (still) hint(1);
 
   whileVisible(canvas, now => {
     first ||= now;
     const p = progress(section);
-    // The first letter opens on its own as an invitation; scrolling carves the rest.
-    if (!still) sweep(Math.max(Math.min(.40, (now - first - 500) / 5200), Math.min(1, p * 1.5)));
-    if (!touched || p > .05) { aim[0] = .96 - .9 * Math.max(swept, .1); aim[1] = .76; }
+    if (!still) hint(Math.min(1, Math.max(0, now - first - 500) / 2600));
+    if (finish) finish = Math.min(2, finish + .012);
+    sweep(Math.max(0, finish - 1, Math.min(1, (p - .45) * 2.4)));
+    if (!touched || p > .4) { aim[0] = swept ? .96 - .9 * swept : .74; aim[1] = .8; }
     for (const i of [0, 1]) lamp[i] += (aim[i] - lamp[i]) * (still ? 1 : .1);
     section.classList.toggle('done', swept >= 1);
     if (dirty) { upload(texM, mask); dirty = false; }

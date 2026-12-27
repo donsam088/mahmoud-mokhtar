@@ -26,8 +26,11 @@ Mokhtar died in 1934. The photographs of his work come from Wikimedia Commons an
 | `img/memorial.webp`, `img/door.webp`, `img/hall-facade.webp` | Memorial room, door and façade | Mohamed shokry algarnosy | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Commons: "متحف محمود مختار4653" 16, 14 and 12. Cropped, denoised, brightened |
 | `img/studio.webp` | Mokhtar in his studio | Unknown | Public domain, per Ukrainian Wikipedia | [Page](https://uk.wikipedia.org/wiki/Файл:Махмуд_Мухтар.jpg) |
 | `img/site.webp` | Egypt's Awakening being carved | Unknown | Public domain | Commons: "На будівництві Пробудження Єгипту.jpg" |
+| `img/salon.webp` | Sculpture hall, Salon des Artistes Français, 28 May 1920 | Auguste Léon, Musée départemental Albert-Kahn, A21454X | CC0 | Commons: "Le Salon des artistes français au Grand Palais, la sculpture - A21454X.jpg". Cropped, denoised, brightened |
+| `img/award.webp` | Medal of the Salon, 1901, by Daniel Dupuis. Not Mokhtar's own | Smithsonian American Art Museum, 1970.215 | CC0 | Commons. Cut out |
+| `img/gallery.webp` | Bernheim-Jeune gallery, about 1910 | Unknown | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Bernheim_Jeune,_Paris,_1910.jpg). Cropped |
 
-Sound: Munira al-Mahdiyya, "Aldahre Kata Awsali", Baidaphon, about 1914. Public domain, streamed from [Commons](https://commons.wikimedia.org/wiki/File:Aldahre_Kata_Awsali_(c._1914).ogg).
+Sound: "Bashraf Kuzum, maqam Hijaz", parts 1 and 2. Egyptian musicians on oud, qanun, nay and violin. Odeon, *Musik des Orients*, 1931, edited by E. M. von Hornbostel. Marked public domain on Commons: [part 1](https://commons.wikimedia.org/wiki/File:Baschrav_Kuzum_Maqam_Hijaz_part_1_(1931).ogg), [part 2](https://commons.wikimedia.org/wiki/File:Baschrav_Kuzum_Maqam_Hijaz_part_2_(1931).ogg). Streamed, not copied here.
 
 Maps: streets, water and gardens © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL (`js/mapdata.js`).
 
