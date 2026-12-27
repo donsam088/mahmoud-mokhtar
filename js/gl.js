@@ -13,9 +13,9 @@ export function context(canvas) {
   return gl;
 }
 
-export function program(gl, frag) {
+export function program(gl, frag, vert = VERT) {
   const p = gl.createProgram();
-  for (const [type, src] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, frag]]) {
+  for (const [type, src] of [[gl.VERTEX_SHADER, vert], [gl.FRAGMENT_SHADER, frag]]) {
     const s = gl.createShader(type);
     gl.shaderSource(s, src); gl.compileShader(s);
     if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s));
@@ -25,6 +25,7 @@ export function program(gl, frag) {
   const at = {};
   const loc = n => at[n] ??= gl.getUniformLocation(p, n);
   return {
+    id: p,
     use: () => gl.useProgram(p),
     set(values) {
       for (const [n, x] of Object.entries(values)) {
@@ -81,10 +82,11 @@ export function fit(canvas, gl, cap = 1.5, max = 1920) {
 }
 
 // Runs draw() only while the canvas is on screen.
-export function whileVisible(el, draw) {
+export function whileVisible(el, draw, leave) {
   let on = false, id = 0;
   const loop = t => { draw(t); id = on ? requestAnimationFrame(loop) : 0; };
   new IntersectionObserver(([e]) => {
+    if (on && !e.isIntersecting) leave?.();
     on = e.isIntersecting;
     if (on && !id) id = requestAnimationFrame(loop);
   }, { rootMargin: '80px' }).observe(el);
@@ -100,3 +102,21 @@ float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float f(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.03+7.1;a*=.5;}return s;}
 `;
+
+export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+export const ramp = (x, a, b) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+
+// Splits a line into whole words. Arabic letters stay joined.
+export function split(el) {
+  el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span>${w}</span>`).join(' ');
+  return [...el.children];
+}
+// Fades captions in and out along the scroll: <div data-from="0.2" data-to="0.4">
+export function captions(section) {
+  const all = [...section.querySelectorAll('[data-from]')].map(el => ({ el, a: +el.dataset.from, b: +el.dataset.to }));
+  return p => { for (const { el, a, b } of all) {
+    const o = ramp(p, a, a + .035) * (b >= 1 ? 1 : 1 - ramp(p, b - .035, b));
+    el.style.opacity = o; el.style.visibility = o < .01 ? 'hidden' : 'visible';
+    if (!still) el.style.translate = `0 ${(1 - ramp(p, a, a + .05)) * 26}px`;
+  } };
+}

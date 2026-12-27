@@ -16,6 +16,12 @@ Mokhtar died in 1934. The photographs of his work come from Wikimedia Commons an
 | `img/ibnbalad.webp` | Ibn al-Balad | Amr F. Nagy | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Mahmoud_Mukhtar_Museum_020.jpg) |
 | `img/khamaseen.webp` | Al-Khamaseen | Wikimedia Commons | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Al-Khamasin.jpg) |
 | `img/portrait.webp` | Portrait of Mokhtar | Rose al-Yusuf, per Commons | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Mahmoud_Mokhtar.jpg) |
+| `img/hall-*.webp` (except gate) | Rooms of the museum | Amr F. Nagy | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Commons](https://commons.wikimedia.org/wiki/Category:Mahmoud_Mokhtar_museum) |
+| `img/hall-gate.webp`, `img/saad-cairo.webp` | Saad Zaghloul, Cairo | MarSaf | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Commons: "Памятник премьер-министру Египта Сааду Заглулу в Каире.JPG" |
+| `img/saad-alexandria.webp` | Saad Zaghloul, Alexandria | Marsupium | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Saad_Zaghloul_square_06.jpg) |
+| `img/keeper.webp` | The Secret Keeper | Marsupium | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Commons: "Mahmoud Moukhtar - The Secret Keeper - Shalalat Garden, Alexandria - nighttime view 01.jpg" |
+| `img/nahdaside.webp`, `img/dots.json` | Egypt's Awakening, side | لا روسا | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Commons: "Nahdet Masr estatue 00 (1).JPG" |
+| `img/farewell.webp` | Egypt's Awakening, black and white | Fortepan 93182 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [Commons](https://commons.wikimedia.org/wiki/Category:Egypt%27s_Renaissance_statue) |
 
 Fonts: Reem Kufi and Markazi Text, SIL Open Font License 1.1 (`fonts/`).
 

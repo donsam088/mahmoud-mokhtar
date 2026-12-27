@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>محمود مختار</title>
-<meta name="claude:search" content="Interactive website about the Egyptian sculptor Mahmoud Mokhtar, in Arabic and English. The visitor carves his name out of a granite block, scrolls through a sandstorm around the statue Al-Khamaseen, and moves a lamp around nine of his sculptures in a dark room.">
+<meta name="claude:search" content="Interactive museum website about the Egyptian sculptor Mahmoud Mokhtar, in Arabic and English. The visitor carves his name in granite, scrolls through a sandstorm around Al-Khamaseen, watches thousands of lights rise and become the monument Egypt’s Awakening at sunrise, sees his street monuments, lights his sculptures with a lamp, and walks the rooms of his museum in Cairo. Includes a chronology and a catalogue.">
 <meta name="description" content="محمود مختار، نحّات نهضة مصر. موقع مفتوح المصدر عن حياته وأعماله. Mahmoud Mokhtar, sculptor of Egypt’s Awakening.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" href="fonts/reem-kufi-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -11,12 +11,20 @@
 </head>
 <body>
 <header>
-  <a href="#block"><span class="ar">مختار</span><span class="en">Mokhtar</span></a>
-  <a href="#man"><span class="ar">الرجل</span><span class="en">The man</span></a>
-  <a href="#khamaseen"><span class="ar">الخماسين</span><span class="en">Khamaseen</span></a>
-  <a href="#works"><span class="ar">الأعمال</span><span class="en">The works</span></a>
-  <a href="#sources"><span class="ar">المصادر</span><span class="en">Sources</span></a>
+  <a href="#block" class="home"><span class="ar">مختار</span><span class="en">Mokhtar</span></a>
+  <nav>
+    <a href="#man"><span class="ar">الرجل</span><span class="en">The man</span></a>
+    <a href="#khamaseen"><span class="ar">الخماسين</span><span class="en">Khamaseen</span></a>
+    <a href="#awakening"><span class="ar">نهضة مصر</span><span class="en">Awakening</span></a>
+    <a href="#streets"><span class="ar">في الميادين</span><span class="en">Monuments</span></a>
+    <a href="#works"><span class="ar">الأعمال</span><span class="en">Works</span></a>
+    <a href="#museum"><span class="ar">المتحف</span><span class="en">Museum</span></a>
+    <a href="#visit"><span class="ar">الزيارة</span><span class="en">Visit</span></a>
+    <a href="#sources"><span class="ar">المراجع</span><span class="en">References</span></a>
+  </nav>
+  <button id="sound" type="button" aria-pressed="false"></button>
   <button id="lang" type="button"><span class="ar" lang="en">English</span><span class="en" lang="ar">العربية</span></button>
+  <button id="menu" type="button" aria-expanded="false"><span class="ar">الفصول</span><span class="en">Chapters</span></button>
 </header>
 <main>
 <section id="block" data-bar="light">
@@ -24,35 +32,102 @@
     <canvas role="img" data-label-ar="كتلة جرانيت وردي يظهر منها اسم مختار منحوتًا" data-label-en="A block of rose granite with the name Mokhtar emerging from it in Arabic"></canvas>
     <div class="foot">
       <h1><span class="ar">محمود مختار<br>١٨٩١ – ١٩٣٤</span><span class="en">Mahmoud Mokhtar<br>1891 – 1934</span></h1>
-      <p><span class="ar">اسحب على الحجر لتنحت اسمه</span><span class="en">Drag across the stone to carve his name</span></p>
+      <p><span class="ar">الاسم في الحجر. مرّر يدك لتكشفه.</span><span class="en">The name is in the stone. Draw your hand across to uncover it.</span></p>
     </div>
   </div>
 </section>
 
 <section id="man" data-bar="light">
-  <div>
-    <h2><span class="ar">بدأ بطين الترعة وانتهى بجرانيت أسوان</span><span class="en">He began with canal mud and ended with Aswan granite</span></h2>
-    <p class="ar">وُلد في طنبارة، من قرى المحلة الكبرى، سنة ١٨٩١. كان يجلس على الترعة ويصنع من طينها الفلاحين والحيوانات والزرع.</p>
-    <p class="en">He was born in 1891 in Tanbara, a village near Mahalla al-Kubra. He sat by the canal and shaped its mud into farmers, animals and crops.</p>
-    <p class="ar">فُتحت مدرسة الفنون الجميلة في القاهرة سنة ١٩٠٨ فكان في دفعتها الأولى، ثم أكمل دراسته في باريس. وحين اختار مادة تمثاله الأكبر، ترك البرونز وطلب الجرانيت، لأن أجداده نحتوا فيه.</p>
-    <p class="en">When Cairo’s School of Fine Arts opened in 1908 he was in its first class, and he finished his training in Paris. For his greatest statue he passed over bronze and asked for granite, because his ancestors had carved in it.</p>
-    <p class="ar">سأله صحفي عن صعوبة العمل. ضرب الحجر مرتين، فطار الشرر وانكسر الإزميل في يده. وقال إن هذا يحدث كل يوم.</p>
-    <p class="en">A journalist asked him how hard the work was. He struck the stone twice, sparks flew, and the chisel broke in his hand. This, he said, happens every day.</p>
+  <div class="tale">
+    <h2><span class="ar">من طين الترعة إلى جرانيت أسوان</span><span class="en">From canal mud to Aswan granite</span></h2>
+    <p class="ar">كانت الترعة مدرسته الأولى. يجلس الصبي في ظل شجرة على ضفتها، ويستخرج من طينها أهل قريته واحدًا واحدًا: الفلاح ودابته وزرعه. وكان للقرية بطل يتناقل الناس سيرته، هو جدّه لأمه، نُفي إلى السودان لأنه وقف في وجه الظلم.</p>
+    <p class="en">The canal was his first school. The boy sat in the shade of a tree on its bank and drew the village out of the mud, one by one: the farmer, his animals, his crops. The village had a hero whose story passed from mouth to mouth. He was the boy’s own grandfather, exiled to the Sudan for standing up to injustice.</p>
+    <p class="ar">ثم حملته الباخرة إلى باريس وهو لا يعرف من لغتها شيئًا، يأكل وحده خجلًا من أن يخطئ أمام الناس. وبعد سنوات قليلة كانت صالوناتها تعرف اسمه.</p>
+    <p class="en">Then a steamer carried him to Paris. He knew nothing of the language, and he ate alone for fear of making a mistake in company. A few years later the salons of the city knew his name.</p>
+    <p class="ar">ولما آن له أن ينحت تمثاله الأكبر أعرض عن البرونز، وطلب الجرانيت، حجر أجداده. زاره صحفي في موقع العمل وسأله عن المشقة، فضرب الحجر ضربتين. طار الشرر، وانكسر الإزميل في يده. وقال: هكذا كل يوم.</p>
+    <p class="en">When the time came for his greatest statue he passed over bronze and asked for granite, the stone of his ancestors. A journalist came to the site and asked how hard it was. He struck the stone twice. Sparks flew, and the chisel broke in his hand. It was like this, he said, every day.</p>
   </div>
   <img src="img/portrait.webp" width="570" height="772" loading="lazy" alt="محمود مختار بقبعة البيريه، صورة جانبية. Mahmoud Mokhtar in a beret, in profile.">
+  <div class="life"><h3><span class="ar">سيرة في سنوات</span><span class="en">A life in years</span></h3><ol id="life"></ol></div>
 </section>
 
 <section id="khamaseen" data-bar="dark">
   <div class="pin">
     <canvas role="img" data-label-ar="تمثال الخماسين: فلاحة تنحني في وجه عاصفة رملية" data-label-en="Al-Khamaseen: a peasant woman leaning into a sandstorm"></canvas>
     <div class="say">
-      <p class="torn ar">رياح الخماسين تأتي من الصحراء، تملأ العين بالرمل، وتقتلع كل ما ليس له جذر</p>
-      <p class="torn en">The khamaseen comes off the desert, fills the eyes with sand, and tears up whatever has no roots</p>
+      <p class="torn ar">تهبّ الخماسين من قلب الصحراء، فتحجب الشمس، وتُعمي البصر، وتقتلع كل ما لا جذر له</p>
+      <p class="torn en">The khamaseen rises in the heart of the desert. It hides the sun, blinds the eye, and tears up whatever has no root</p>
     </div>
     <div class="stay">
-      <h2><span class="ar">وهي ثابتة</span><span class="en">She holds</span></h2>
-      <p class="ar">«الخماسين»، ١٩٢٩. لفّ مختار جسد الفلاحة كله في ثوب واحد يملؤه الهواء، فصار الحجر الساكن هو الذي يريك الريح.</p>
-      <p class="en">Al-Khamaseen, 1929. Mokhtar wrapped the peasant woman’s whole body in one wind-filled robe, so it is the motionless stone that shows you the wind.</p>
+      <h2><span class="ar">وهي ماضية</span><span class="en">She walks on</span></h2>
+      <p class="ar">ضمّ مختار جسد الفلاحة كله في ثوب واحد نفخته الريح، فصار الحجر الساكن هو الذي يريك العاصفة. قالوا إنه نحت امرأة، ورأى فيها كثيرون بلدًا يقاوم.</p>
+    <p class="en">Mokhtar gathered the peasant woman’s whole body into one wind-filled robe, so that the motionless stone shows you the storm. He carved a woman. Many have seen in her a country holding its ground.</p>
+      <p class="fact"><span class="ar">حجر صناعي، ١٩٢٩، متحف محمود مختار</span><span class="en">Artificial stone, 1929, Mahmoud Mokhtar Museum</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="awakening" data-bar="light">
+  <div class="pin">
+    <canvas role="img" data-label-ar="آلاف الأضواء ترتفع من الأرض فتصير تمثال نهضة مصر، ثم تشرق الشمس خلفه" data-label-en="Thousands of lights rise from the ground, form the statue Egypt’s Awakening, and the sun comes up behind it"></canvas>
+    <div class="say">
+      <p class="rise ar">خرج المصريون في ثورة ١٩١٩ إلى الشوارع، ثم عادوا إلى بيوتهم، وبقي في صدورهم شيء يطلب حجرًا يسكنه</p>
+      <p class="rise en">In 1919 Egyptians filled the streets in revolt. Then they went home, and something stayed in them that was asking for a stone to live in</p>
+    </div>
+    <div class="note" data-from=".20" data-to=".33">
+      <h3><span class="ar">٦٠٠ مليم</span><span class="en">600 millimes</span></h3>
+      <p class="ar">كتب عامل بالسكة الحديد في الزقازيق، أجره سبعون مليمًا في اليوم. أرسل ما ادّخره هو وزوجته لطفلهما، وجمع الباقي من أهلها.</p>
+    <p class="en">A railway worker in Zagazig wrote in. He earned seventy a day. He sent what he and his wife had saved for their child, and collected the rest from her family.</p>
+    </div>
+    <div class="note" data-from=".33" data-to=".45">
+      <h3><span class="ar">٢٥ قرشًا</span><span class="en">25 piastres</span></h3>
+      <p class="ar">كل ما يملكه تلميذ. أقسم في رسالته أنه لو كان معه مئات الجنيهات لقدّمها كلها.</p>
+    <p class="en">Everything a schoolboy had. He swore in his letter that had he owned hundreds of pounds, he would have given them all.</p>
+    </div>
+    <div class="note" data-from=".45" data-to=".585">
+      <h3><span class="ar">جنيه و٦٥٠ مليمًا</span><span class="en">1 pound 650</span></h3>
+      <p class="ar">من بسطاء قرية قرب الزقازيق، تعاهدوا أن يعودوا بالمزيد. وكتب أمين الرافعي في «الأخبار» أن ما رآه من الفقراء لو كان عُشره عند الأغنياء لاكتمل الاكتتاب مرات.</p>
+    <p class="en">From the poor of a village near Zagazig, who promised to come back with more. Amin al-Rafei wrote in Al-Akhbar that a fraction of such feeling among the rich would have filled the fund many times over.</p>
+    </div>
+    <p class="tally" data-from=".17" data-to=".63"><span class="ar"><b class="sum">٠</b> جنيه</span><span class="en"><b class="sum">0</b> pounds</span><br><small><span class="ar">كل ضوء بجنيه</span><span class="en">one light for every pound</span></small></p>
+    <div class="note wide" data-from=".60" data-to=".745">
+      <h3><span class="ar">ثماني سنوات</span><span class="en">Eight years</span></h3>
+      <p class="ar">قُطع تمويل الجرانيت، وأُوقف العمل مرة بعد مرة: لجنة من «ذوي الذوق» تراجع التمثال، ووزارة تريد نقله، وملك يؤجل رفع الستار شهرًا بعد شهر. وكان رده أن يعود إلى الحجر.</p>
+    <p class="en">The money for the granite was cut. Work was halted again and again: by a committee of “people of taste”, by a ministry that wanted the statue elsewhere, by a king who put off the unveiling month after month. His answer was to go back to the stone.</p>
+    </div>
+    <div class="stay" data-from=".83" data-to="1">
+      <h2><span class="ar">فنهضت</span><span class="en">And she rose</span></h2>
+      <p class="ar">مساء ٢٠ مايو ١٩٢٨ سقط الستار في ميدان باب الحديد. توقعت الوزارة ألفًا أو ألفين، فجاء عشرات الآلاف، ولم يبرحوا المكان حتى قارب الليل منتصفه.</p>
+    <p class="en">On the evening of 20 May 1928 the curtain fell in Bab al-Hadid square. The ministry had expected a thousand people, perhaps two. Tens of thousands came, and they did not leave until close to midnight.</p>
+      <p class="fact"><span class="ar">نهضة مصر، جرانيت أسوان، ١٩٢٠ – ١٩٢٨. أمام جامعة القاهرة منذ ١٩٥٥</span><span class="en">Egypt’s Awakening, Aswan granite, 1920 – 1928. Before Cairo University since 1955</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="streets" data-bar="light">
+  <div class="pin">
+    <canvas role="img" data-label-ar="تمثالا سعد زغلول في القاهرة والإسكندرية" data-label-en="The two monuments to Saad Zaghloul, in Cairo and Alexandria"></canvas>
+    <div class="crowd" aria-hidden="true" lang="ar" dir="rtl"></div>
+    <div class="night"><img src="img/keeper.webp" alt="كاتمة الأسرار، حديقة الشلالات، الإسكندرية. The Secret Keeper, Shalalat Garden, Alexandria." loading="lazy"></div>
+    <div class="cap" data-from=".15" data-to=".335">
+      <h2><span class="ar">يدٌ تُسكت الميدان</span><span class="en">The hand that hushed a square</span></h2>
+      <p class="ar">كان سعد زغلول يرفع يمناه فينقطع الهتاف، ثم يقول: اسمعوا وعوا. من عمر الزعيم كله اختار مختار هذه اللحظة وحدها. وعند القاعدة نقش أناسًا بلا أسماء، صنّاعًا وفلاحين وعمّالًا، كأنهم هم الذين يحملونه.</p>
+    <p class="en">Saad Zaghloul would raise his right hand and the chanting stopped. “Listen,” he would say, “and take it in.” Out of a whole life Mokhtar chose that one moment. Around the base he carved people without names, craftsmen, farmers, labourers, as if it were they who held him up.</p>
+      <p class="fact"><span class="ar">سعد زغلول، القاهرة، ميدان الأوبرا بالجزيرة، ١٩٣٠ – ١٩٣٢</span><span class="en">Saad Zaghloul, Cairo, Opera square in Gezira, 1930 – 1932</span></p>
+    </div>
+    <div class="cap" data-from=".42" data-to=".70">
+      <h2><span class="ar">وجهه إلى البحر</span><span class="en">His face to the sea</span></h2>
+      <p class="ar">من الإسكندرية دخل الاحتلال سنة ١٨٨٢. هناك أوقفه مختار مضموم القبضتين، يتقدم بقدم واحدة كما وقف ملوك مصر القديمة، وعيناه على الماء الذي جاء منه الغزاة. وتحته امرأة تفتح ذراعيها على سعفتين.</p>
+    <p class="en">The occupation entered through Alexandria in 1882. There Mokhtar set him with both fists closed, one foot forward as the kings of ancient Egypt stood, his eyes on the water the invaders had crossed. Beneath him a woman opens her arms to two palm branches.</p>
+      <p class="ar">رفضت الحكومة أن يعلو سعد على تمثال محمد علي، وعطّلت المشروع، فقاضاها النحات. وعرفت الصحف النزاع باسم «قضية المختار».</p>
+    <p class="en">The government would not have Saad stand taller than Muhammad Ali, and stalled the work. The sculptor took it to court, and the newspapers called it “the Mokhtar case”.</p>
+      <p class="fact"><span class="ar">سعد زغلول، الإسكندرية، محطة الرمل، ١٩٣٠ – ١٩٣٢</span><span class="en">Saad Zaghloul, Alexandria, Raml Station, 1930 – 1932</span></p>
+    </div>
+    <div class="cap" data-from=".79" data-to="1">
+      <h2><span class="ar">كاتمة الأسرار</span><span class="en">The Secret Keeper</span></h2>
+      <p class="ar">في حديقة الشلالات امرأة تسند وجهها إلى كفيها وتنظر إلى العابرين. نحتها سنة ١٩٢٦، وما زالت تسهر وحدها، وما زالت صامتة.</p>
+    <p class="en">In the Shalalat Garden a woman rests her face on her hands and watches the passers-by. He carved her in 1926. She still sits up alone, and still says nothing.</p>
+      <p class="fact"><span class="ar">كاتمة الأسرار، الإسكندرية، ١٩٢٦، بحسب نقش القاعدة</span><span class="en">The Secret Keeper, Alexandria, 1926, as inscribed on the base</span></p>
     </div>
   </div>
 </section>
@@ -60,8 +135,9 @@
 <section id="works" data-bar="light">
   <div class="pin">
     <canvas role="img" data-label-ar="تمثال في غرفة مظلمة يضيئه مصباح تحركه" data-label-en="A sculpture in a dark room, lit by a lamp you move"></canvas>
+    <p class="hint"><span class="ar">المصباح في يدك. انقر لتقترب.</span><span class="en">The lamp is in your hand. Click to come closer.</span></p>
     <div class="label" aria-live="polite">
-      <h2 id="w-title"></h2><p id="w-meta"></p><p id="w-text"></p><a id="w-photo" href="#sources"></a>
+      <h2 id="w-title"></h2><p id="w-meta"></p><p id="w-text"></p><button id="w-keep" type="button"></button>
     </div>
     <ul id="index" data-label-ar="قائمة الأعمال" data-label-en="List of works"></ul>
     <div id="steps">
@@ -70,39 +146,97 @@
     </div>
   </div>
 </section>
+
+<section id="museum" data-bar="light">
+  <div class="pin">
+    <div class="view"></div>
+    <div class="words">
+      <h2 class="h-title"></h2><p class="h-text"></p>
+    </div>
+    <div class="card" hidden aria-live="polite">
+      <button class="c-close" type="button"><span class="ar">ارجع خطوة</span><span class="en">Step back</span></button>
+      <h3 class="c-name"></h3><p class="c-meta"></p><p class="c-text"></p>
+      <button class="c-keep" type="button"></button> <button class="c-lamp" type="button"><span class="ar">شاهده تحت المصباح</span><span class="en">See it under the lamp</span></button>
+    </div>
+    <div class="plan" role="group" data-label-ar="غرف المتحف" data-label-en="Museum rooms"></div>
+  </div>
+</section>
+
+<section id="farewell" data-bar="dark">
+  <img src="img/farewell.webp" loading="lazy" alt="نساء بملاءات سوداء يمررن أمام تمثال نهضة مصر. Women in black wraps walking past Egypt’s Awakening.">
+  <div>
+    <h2><span class="ar">مرّ نعشه من أمامها</span><span class="en">His coffin passed before her</span></h2>
+    <p class="ar">في أواخر مارس ١٩٣٤ عبرت الجنازة أمام «نهضة مصر» ومضت. لم تقف الدولة لتودّعه، ولم يكن قد نال منها وسامًا واحدًا. وكتب طه حسين غاضبًا من هذا الصمت.</p>
+    <p class="en">At the end of March 1934 the funeral passed Egypt’s Awakening and went on. The state did not stop to bid him farewell, and had never given him a single decoration. Taha Hussein wrote in anger at the silence.</p>
+    <p class="ar">أما الذين اشتروا التمثال بقروشهم فما زالوا يمرون به كل يوم. وما زالت ترفع حجابها، وتنظر إلى بعيد.</p>
+    <p class="en">Those who bought the statue with their piastres still pass it every day. And she still lifts her veil and looks into the distance.</p>
+  </div>
+</section>
+<section id="visit" data-bar="light">
+  <div class="gap">
+    <h2><span class="ar">ما لا تستطيع الشاشة أن تريك إياه</span><span class="en">What a screen cannot show you</span></h2>
+    <ul>
+      <li><h3><span class="ar">ظهر الخماسين</span><span class="en">The back of Khamaseen</span></h3><p class="ar">لا صورة منشورة هنا تريك ماذا فعلت الريح بالثوب من الخلف. عليك أن تدور حولها.</p><p class="en">No photograph here shows what the wind did to her robe from behind. You have to walk around her.</p></li>
+      <li><h3><span class="ar">المعطف والأدوات</span><span class="en">The coat and the tools</span></h3><p class="ar">معطفه وأدوات نحته في قاعة الذكريات، على بعد خطوات من تماثيله.</p><p class="en">His overcoat and his sculptor’s tools are in the memorial room, a few steps from his figures.</p></li>
+      <li><h3><span class="ar">الرجل نفسه</span><span class="en">The man himself</span></h3><p class="ar">يرقد مختار في غرفة صغيرة تحت السقف نفسه. قليل من المتاحف يحرسه صاحبه.</p><p class="en">Mokhtar is buried in a small room under the same roof. Few museums are watched over by their artist.</p></li>
+    </ul>
+  </div>
+  <div class="walk">
+    <h2><span class="ar">مختار في الشارع</span><span class="en">Mokhtar in the street</span></h2>
+    <h3><span class="ar">القاهرة والجيزة، نصف نهار</span><span class="en">Cairo and Giza, half a day</span></h3>
+    <ol>
+      <li><a href="https://www.google.com/maps/search/?api=1&query=Egypt+Renaissance+statue+Nahdet+Misr+Giza"><span class="ar">نهضة مصر</span><span class="en">Egypt’s Awakening</span></a> <span class="ar">أمام جامعة القاهرة. اذهب مبكرًا، والشمس منخفضة.</span><span class="en">before Cairo University. Go early, while the sun is low.</span></li>
+      <li><a href="https://www.google.com/maps/search/?api=1&query=Saad+Zaghloul+statue+Opera+Square+Gezira+Cairo"><span class="ar">سعد زغلول</span><span class="en">Saad Zaghloul</span></a> <span class="ar">في الميدان المواجه لدار الأوبرا. دُر حول القاعدة لترى وجوه الناس.</span><span class="en">in the square facing the Opera House. Walk round the base to see the people’s faces.</span></li>
+      <li><a href="https://www.google.com/maps/search/?api=1&query=Mahmoud+Mokhtar+Museum+Cairo"><span class="ar">متحف محمود مختار</span><span class="en">Mahmoud Mokhtar Museum</span></a> <span class="ar">داخل حديقة الحرية، على بعد خطوات من التمثال.</span><span class="en">inside Hurriya Garden, a few steps from the statue.</span></li>
+    </ol>
+    <h3><span class="ar">الإسكندرية، قبيل الغروب</span><span class="en">Alexandria, just before sunset</span></h3>
+    <ol>
+      <li><a href="https://www.google.com/maps/search/?api=1&query=Saad+Zaghloul+Square+Alexandria"><span class="ar">سعد زغلول</span><span class="en">Saad Zaghloul</span></a> <span class="ar">محطة الرمل، ووجهه إلى البحر.</span><span class="en">Raml Station, facing the sea.</span></li>
+      <li><a href="https://www.google.com/maps/search/?api=1&query=Shallalat+Gardens+Alexandria"><span class="ar">كاتمة الأسرار</span><span class="en">The Secret Keeper</span></a> <span class="ar">حديقة الشلالات.</span><span class="en">Shalalat Garden.</span></li>
+    </ol>
+  </div>
+  <div class="book">
+    <h2><span class="ar">دفتر زيارتي</span><span class="en">My visit notebook</span></h2>
+    <p class="empty"><span class="ar">الدفتر فارغ. أضف إليه من غرفة المصباح ما تريد أن تقف أمامه، ثم خذه معك.</span><span class="en">The notebook is empty. In the lamp room, add the works you want to stand in front of, then take it with you.</span></p>
+    <ul class="leaves"></ul>
+    <button class="copy" type="button" hidden><span class="ar">انسخ القائمة</span><span class="en">Copy the list</span></button> <span class="said" aria-live="polite"></span>
+    <p class="clock"></p>
+  </div>
+</section>
 </main>
 
 <footer id="sources" data-bar="dark">
-  <h2><span class="ar">زُره، وراجعنا</span><span class="en">Visit him, and check our work</span></h2>
-  <div class="cols">
-    <div>
-      <h3><span class="ar">المتحف</span><span class="en">The museum</span></h3>
-      <p class="ar">متحف محمود مختار في الجزيرة بالقاهرة، من تصميم رمسيس ويصا واصف. وتمثال نهضة مصر أمام جامعة القاهرة في الجيزة.</p>
-      <p class="en">The Mahmoud Mokhtar Museum is on Gezira in Cairo, designed by Ramses Wissa Wassef. Egypt’s Awakening stands before Cairo University in Giza.</p>
-      <p class="ar">تختلف المصادر في سنة افتتاح المتحف: ١٩٥٢ أو ١٩٦٢.</p>
-      <p class="en">Sources disagree on the year the museum opened: 1952 or 1962.</p>
-    </div>
-    <div>
-      <h3><span class="ar">المصادر</span><span class="en">Sources</span></h3>
-      <ul>
-        <li><a href="https://www.youtube.com/watch?v=4zYfO0Zlg_I"><span class="ar">حلقة الدحيح: الفنان الذي نحت آمال شعب</span><span class="en">El-Daheeh episode on Mokhtar (Arabic video)</span></a></li>
+  <section class="cat"><h2><span class="ar">فهرس الأعمال</span><span class="en">Catalogue</span></h2><table><tbody id="catalogue"></tbody></table></section>
+  <section class="refs">
+    <h2><span class="ar">المراجع</span><span class="en">References</span></h2>
+    <div class="cols">
+      <div><h3><span class="ar">الحكاية</span><span class="en">The story</span></h3><ul>
+        <li><a href="https://www.youtube.com/watch?v=4zYfO0Zlg_I"><span class="ar">الدحيح: محمود مختار، الفنان الذي نحت آمال شعب</span><span class="en">El-Daheeh: Mahmoud Mokhtar, the Artist Who Carved a People’s Hopes</span></a>, <span class="ar">فيديو، ٢٠٢٦</span><span class="en">video in Arabic, 2026</span></li>
+        <li><span class="ar">بدر الدين أبو غازي، المثّال مختار</span><span class="en">Badr al-Din Abu Ghazi, Al-Maththal Mokhtar</span> <span class="ar">(مرجع الحلقة)</span><span class="en">(source of the episode)</span></li>
+        <li><span class="ar">نادية أبو غازي، فن محمود مختار</span><span class="en">Nadia Abu Ghazi, Fann Mahmoud Mokhtar</span> <span class="ar">(مرجع الحلقة)</span><span class="en">(source of the episode)</span></li>
+        <li><a href="https://www.safahat.org/books/93974151/2/"><span class="ar">صفحات: محمود مختار</span><span class="en">Safahat: Mahmoud Mokhtar, in Arabic</span></a></li>
+      </ul></div>
+      <div><h3><span class="ar">الفن</span><span class="en">The art</span></h3><ul>
         <li><a href="https://smarthistory.org/mahmoud-moukhtar-bride-nile">Smarthistory, The Bride of the Nile</a></li>
         <li><a href="https://dafbeirut.org/en/mahmoud-mokhtar">Dalloul Art Foundation, Mahmoud Mokhtar</a></li>
         <li><a href="https://mathaf.org.qa/en/encyclopedia/artists-biographies/mahmoud-mokhtar/">Mathaf Encyclopedia, Mahmoud Mokhtar</a></li>
-        <li><a href="https://www.safahat.org/books/93974151/2/"><span class="ar">صفحات: محمود مختار، معلومات تاريخية</span><span class="en">Safahat, Mahmoud Mokhtar (Arabic)</span></a></li>
-      </ul>
+        <li><a href="https://rem.routledge.com/articles/mokhtar-mahmoud-1891-1934">Routledge Encyclopedia of Modernism</a></li>
+      </ul></div>
+      <div><h3><span class="ar">المتحف</span><span class="en">The museum</span></h3><ul>
+        <li><a href="https://www.fineart.gov.eg/arb/musem/Musem.asp?IDs=29"><span class="ar">قطاع الفنون التشكيلية</span><span class="en">Fine Arts Sector, Egypt</span></a></li>
+        <li><a href="https://english.ahram.org.eg/NewsContent/8/27/276591/Travel/News/Exploring-Cairo-Modernist-Egyptian-art-at-the-Mahm.aspx">Ahram Online, 2017</a></li>
+        <li><a href="https://www.dostor.org/4234722"><span class="ar">الدستور، ٢٠٢٢</span><span class="en">Al-Dostor, 2022, in Arabic</span></a></li>
+        <li><span class="ar">للزيارة: حديقة الحرية، الجزيرة، أمام دار الأوبرا. ذكرت الصحف أنه يغلق الإثنين والجمعة؛ تأكد قبل الذهاب.</span><span class="en">To visit: Hurriya Garden, Gezira, opposite the Opera House. Press reports say it closes on Mondays and Fridays; check before you go.</span></li>
+      </ul></div>
+      <div><h3><span class="ar">الصور</span><span class="en">Photographs</span></h3><ul id="credits"></ul></div>
+      <div><h3><span class="ar">ملاحظات</span><span class="en">Notes</span></h3><ul>
+        <li><span class="ar">أسماء قطع المتحف ومقاساتها من بطاقاته نفسها كما تظهر في الصور.</span><span class="en">Names and sizes of the museum’s pieces come from its own labels, as they appear in the photographs.</span></li>
+        <li><span class="ar">فُصلت التماثيل عن خلفياتها وأُعيدت إضاءتها بالحاسوب. الضوء تقدير، لا مسح ثلاثي الأبعاد. ولم تُستخدم صور مولّدة.</span><span class="en">Sculptures were cut out of their backgrounds and relit by computer. The light is an estimate, not a 3D scan. No generated images were used.</span></li>
+        <li><span class="ar">السماء والبحر والعاصفة مرسومة بالشفرة. وترتيب الغرف هنا ترتيب الحكاية، لا خريطة المبنى.</span><span class="en">Sky, sea and storm are drawn by code. The rooms follow the order of the story, not the floor plan.</span></li>
+        <li><span class="ar">تختلف المصادر في يوم الوفاة (٢٧ أو ٢٨ مارس)، وفي عدد القطع: خمسة وثمانون تمثالًا، أو ١٧٥ عملًا.</span><span class="en">Sources differ on the day he died (27 or 28 March) and on the size of the collection: 85 sculptures, or 175 works.</span></li>
+      </ul></div>
     </div>
-    <div>
-      <h3><span class="ar">الصور</span><span class="en">Photographs</span></h3>
-      <ul id="credits"></ul>
-      <ul style="margin-top:.35em">
-        <li><a href="https://commons.wikimedia.org/wiki/File:Al-Khamasin.jpg"><span class="ar">الخماسين</span><span class="en">Al-Khamaseen</span></a>, Wikimedia Commons, Public domain</li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Mahmoud_Mokhtar.jpg"><span class="ar">صورة مختار</span><span class="en">Portrait of Mokhtar</span></a>, Wikimedia Commons, Public domain</li>
-      </ul>
-      <p style="margin-top:.8em" class="ar">فصلنا التماثيل عن خلفياتها وأعدنا إضاءتها بالكمبيوتر. الضوء تقدير، لا مسح ثلاثي الأبعاد.</p>
-      <p style="margin-top:.8em" class="en">We cut the sculptures out of their backgrounds and relit them by computer. The light is an estimate, not a 3D scan.</p>
-    </div>
-  </div>
+  </section>
 </footer>
 <script type="module" src="js/main.js"></script>
 </body>

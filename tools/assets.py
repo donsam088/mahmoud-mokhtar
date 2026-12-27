@@ -2,7 +2,7 @@
 The normals are an estimate from silhouette and shading. They move light; they are not a 3D scan."""
 import cv2, numpy as np, sys, os
 src, out = sys.argv[1], sys.argv[2]; os.makedirs(out, exist_ok=True)
-NAMES = 'khamaseen river sadness guardian siesta sheikh banks ibnbalad bride nahda'.split()
+NAMES = 'khamaseen river sadness guardian siesta sheikh banks ibnbalad bride nahda beloved seated'.split()
 for k in NAMES:
     im = cv2.imread(f'{src}/{k}.png'); m = cv2.imread(f'{src}/{k}_m.png', 0).astype(np.float32) / 255
     m = np.clip((m - .35) / .45, 0, 1)

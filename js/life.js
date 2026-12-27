@@ -1,0 +1,23 @@
+// The chronology. [year, Arabic, English]
+export const life = [
+  ['1891', 'وُلد في العاشر من مايو في طنبارة، من قرى المحلة الكبرى، وكان أبوه عمدتها.', 'Born on 10 May in Tanbara, a village near Mahalla al-Kubra, where his father was mayor.'],
+  ['1902', 'انتقل إلى القاهرة بعد طفولة في نشا، قرب المنصورة.', 'Moves to Cairo after a childhood in Nasha, near Mansoura.'],
+  ['1908', 'التحق بمدرسة الفنون الجميلة في درب الجماميز في سنتها الأولى، تلميذًا للنحات لابلاني.', 'Enters the School of Fine Arts in its first year, under the sculptor Laplagne.'],
+  ['1910', 'نحت «ابن البلد». وتروي بعض المصادر أنه سُجن أسبوعين بعد مظاهرة ضد الاحتلال.', 'Makes Ibn al-Balad. Some accounts say he was jailed for two weeks after a protest against the occupation.'],
+  ['1911', 'سافر إلى باريس برعاية الأمير يوسف كمال، ودرس على النحات كوتان.', 'Leaves for Paris under the patronage of Prince Youssef Kamal and studies with Coutan.'],
+  ['1913', 'عرض «عايدة» في صالون باريس.', 'Shows Aida at the Paris Salon.'],
+  ['1918', 'أدار ورش النحت في متحف جريفان للشمع عامين بعد الحرب.', 'After the war, directs sculpture at the Musée Grévin waxworks for two years.'],
+  ['1920', 'عرض نموذج «نهضة مصر» في صالون الفنانين الفرنسيين، ونال شهادة شرف.', 'Shows the model of Egypt’s Awakening at the Salon des Artistes Français and receives an honourable mention.'],
+  ['1921', 'وافقت الحكومة على إقامة التمثال في ميدان باب الحديد، فعاد لينحته.', 'The government approves a site at Bab al-Hadid square, and he returns to carve it.'],
+  ['1922', 'أوقفت الحكومة تمويل نقل الجرانيت من أسوان، ولم يعد إلا بعد عامين.', 'The government stops paying to move the granite from Aswan. The funds return two years later.'],
+  ['1925', 'نال جائزة صالون باريس.', 'Wins a prize at the Paris Salon.'],
+  ['1926', 'قُطعت مكافأته بحجة الغياب وهو يعرض في باريس. رفع مذكرة إلى البرلمان، وزاره سعد زغلول في موقع التمثال.', 'His stipend is cut for “absence” while he exhibits in Paris. He petitions parliament, and Saad Zaghloul visits him at the site.'],
+  ['1928', 'رُفع الستار عن «نهضة مصر» في العشرين من مايو.', 'Egypt’s Awakening is unveiled on 20 May.'],
+  ['1929', 'الميدالية الذهبية في القصر الكبير بباريس. ونحت «الخماسين» و«عروس النيل».', 'Gold medal at the Grand Palais in Paris. Makes Khamaseen and Bride of the Nile.'],
+  ['1930', 'معرضه الفردي في قاعة برنهايم جون بباريس. وكُلّف بتمثالي سعد زغلول، ثم قاضى الحكومة حين عطّلتهما.', 'Solo show at Bernheim-Jeune in Paris. Commissioned for two statues of Zaghloul, he sues the government when it obstructs them.'],
+  ['1934', 'مات في القاهرة في أواخر مارس، وعمره اثنان وأربعون عامًا.', 'Dies in Cairo at the end of March, aged forty-two.'],
+  ['1952', 'افتُتح أول متحف له في ملحق متحف الفن الحديث بتسعة وخمسين تمثالًا، بعد حملة قادتها هدى شعراوي وعودة أعماله من باريس بجهد طه حسين.', 'His first museum opens in an annexe of the Museum of Modern Art with fifty-nine sculptures, after a campaign led by Huda Shaarawi and the return of works from Paris through Taha Hussein.'],
+  ['1955', 'نُقل «نهضة مصر» إلى الجيزة، أمام جامعة القاهرة.', 'Egypt’s Awakening is moved to Giza, before Cairo University.'],
+  ['1962', 'افتُتح المتحف الحالي في حديقة الحرية، ونُقل إليه رفاته.', 'The present museum opens in Hurriya Garden, and his remains are moved there.'],
+  ['2012', 'أُعيد افتتاح المتحف بعد تطويره.', 'The museum reopens after renovation.'],
+];

@@ -1,4 +1,5 @@
 // Scene 2: the khamaseen. Scroll raises the wind. Sand and words go; the woman stays.
+import { level } from './sound.js';
 import { context, program, texture, bind, fit, whileVisible, progress, still, image, softShape, NOISE } from './gl.js';
 
 const FRAG = 'precision highp float;varying vec2 v;uniform sampler2D I,N,D;uniform float A,t,w;uniform vec4 B;uniform vec2 P;' + NOISE + `
@@ -45,13 +46,14 @@ export async function wind(section, canvas) {
 
   whileVisible(canvas, now => {
     const p = progress(section), want = Math.min(1, Math.max(0, (p - .16) / .5));
+    level('wind', .08 + amount * .92);
     amount += (want - amount) * (still ? 1 : .08);
     for (const w of words) {
       const k = Math.min(1, Math.max(0, (amount * 1.25 - w.at) / .5)), e = k * k;
       w.el.style.transform = still ? '' : `translate(${-e * 95}vw,${-e * w.up * 40}vh) rotate(${e * w.spin * 80}deg)`;
       w.el.style.opacity = 1 - (still ? k : e * .9);
     }
-    section.style.setProperty('--stay', Math.min(1, Math.max(0, (p - .68) / .14)));
+    section.style.setProperty('--stay', Math.min(1, Math.max(0, (p - .66) / .14)));
     if (!gl) return;
     fit(canvas, gl, 1.25, 1600);
     const A = canvas.width / canvas.height, r = statue.width / statue.height;
@@ -60,5 +62,5 @@ export async function wind(section, canvas) {
     prog.use(); bind(gl, tex); prog.tex(['I', 'N', 'D']);
     prog.set({ A, t: still ? 2 : now / 1000 % 900, w: .10 + amount * .9, B: [x, 0, wd, h], P: [soft.px, soft.py] });
     gl.drawArrays(gl.TRIANGLES, 0, 3);
-  });
+  }, () => level('wind', 0));
 }

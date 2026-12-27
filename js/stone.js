@@ -1,4 +1,5 @@
 // Scene 1: a block of Aswan granite. Dragging carves his name; scrolling finishes the work.
+import { strike } from './sound.js';
 import { context, program, texture, bind, fit, whileVisible, progress, still, NOISE } from './gl.js';
 
 const HEAD = 'precision highp float;varying vec2 v;uniform float A;' + NOISE;
@@ -105,7 +106,7 @@ export async function stone(section, canvas) {
     const r = canvas.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
     aim[0] = x; aim[1] = 1 - y; touched = true;
     if (!cut) { last = null; return; }
-    section.classList.add('begun');
+    section.classList.add('begun'); strike();
     const n = last ? Math.max(1, Math.ceil(Math.hypot((x - last[0]) * W, (y - last[1]) * H) / 22)) : 1, a = last || [x, y];
     for (let i = 1; i <= n; i++) chip((a[0] + (x - a[0]) * i / n) * W, (a[1] + (y - a[1]) * i / n) * H, Math.min(W, H) * .085);
     last = [x, y];
