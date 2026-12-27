@@ -4,6 +4,7 @@ import { room } from './room.js';
 import { dawn } from './dawn.js';
 import { streets } from './streets.js';
 import { unseen } from './unseen.js';
+import { workshop } from './workshop.js';
 import { maps } from './maps.js';
 import { museum } from './museum.js';
 import { toggle } from './sound.js';
@@ -16,7 +17,7 @@ import { icon, name } from './icons.js';
 const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const isAr = () => root.lang === 'ar';
 let current = 0, gallery, tour, leaf;
-const keepLabel = id => has(id) ? (isAr() ? 'في دفتر زيارتي. احذفه' : 'In my notebook. Remove') : (isAr() ? 'أضفه إلى دفتر زيارتي' : 'Add to my visit notebook');
+const keepLabel = id => has(id) ? (isAr() ? 'حذف من قائمة الزيارة' : 'In my notebook. Remove') : (isAr() ? 'إضافة إلى قائمة الزيارة' : 'Add to my visit notebook');
 
 function keepButton(b, id) { b.innerHTML = icon(has(id) ? 'kept' : 'keep'); name(b, keepLabel(id)); b.setAttribute('aria-pressed', has(id)); }
 function caption(i) {
@@ -61,6 +62,9 @@ const photos = [
   ['على ضفاف النيل', 'On the Banks of the Nile', 'Francesco Bini', SA4, works.find(w => w.id === 'banks').src],
   ['الخماسين', 'Khamaseen', 'Wikimedia Commons', PD, file('File:Al-Khamasin.jpg')],
   ['عروس النيل', 'Bride of the Nile', 'Wikimedia Commons', PD, works.find(w => w.id === 'bride').src],
+  ['قاعة الذكريات وباب المتحف وواجهته', 'Memorial room, door and façade of the museum', 'Mohamed shokry algarnosy', SA4, file('File:متحف_محمود_مختار4653_16.jpg')],
+  ['مختار في مرسمه، و«نهضة مصر» أثناء النحت', 'Mokhtar in his studio, and Egypt’s Awakening being carved', 'Wikimedia', PD, 'https://uk.wikipedia.org/wiki/Файл:Махмуд_Мухтар.jpg'],
+  ['التسجيل الصوتي: منيرة المهدية، نحو ١٩١٤', 'Recording: Munira al-Mahdiyya, about 1914', 'Baidaphon', PD, file('File:Aldahre_Kata_Awsali_(c._1914).ogg')],
   ['صورة مختار', 'Portrait of Mokhtar', 'Wikimedia Commons', PD, file('File:Mahmoud_Mokhtar.jpg')],
 ];
 $('#credits').innerHTML = photos.map(([a, e, by, l, src]) => `<li><a href="${src}">${two(a, e)}</a>, <bdi>${by}</bdi>, <bdi>${l[1] ? `<a href="${l[1]}">${l[0]}</a>` : two('ملكية عامة', l[0])}</bdi></li>`).join('');
@@ -73,7 +77,7 @@ onChange(() => caption(current));
 const atlas = maps($('#visit'), () => root.lang === 'ar' ? 'ar' : 'en');
 leaf = notebook($('#visit'), () => root.lang === 'ar' ? 'ar' : 'en');
 const sayBtn = $('#sound'); function sayLabel() { const o = sayBtn.getAttribute('aria-pressed') === 'true'; name(sayBtn, isAr() ? 'الصوت' : 'Sound'); sayBtn.innerHTML = icon(o ? 'sound' : 'mute'); }
-sayBtn.onclick = () => { sayBtn.setAttribute('aria-pressed', toggle()); sayLabel(); };
+sayBtn.onclick = async () => { const o = await toggle(); sayBtn.setAttribute('aria-pressed', o); sayLabel(); const n = $('#song'); n.classList.toggle('show', o); clearTimeout(n.t); n.t = setTimeout(() => n.classList.remove('show'), 7000); };
 const menu = $('#chapters'), links = [...menu.querySelectorAll('li a')], pics = [...menu.querySelectorAll('.stage img')];
 function preview(i) {
   menu.style.setProperty('--field', links[i].dataset.field);
@@ -103,6 +107,7 @@ stone($('#block'), $('#block canvas'));
 wind($('#khamaseen'), $('#khamaseen canvas'));
 tour = museum($('#museum'), () => root.lang === 'ar' ? 'ar' : 'en', id => gallery?.go(works.findIndex(w => w.id === id)), { button: keepButton, flip }); tour.write();
 dawn($('#awakening'), $('#awakening canvas'));
+workshop($('#workshop'), isAr);
 unseen($('#unseen'), $('#unseen canvas'));
 streets($('#streets'), $('#streets canvas'));
 gallery = await room($('#works'), $('#works canvas'), caption);

@@ -10,7 +10,7 @@ export function years(section) {
   const $ = s => section.querySelector(s), pin = $('.pin'), track = $('.track'), big = [...section.querySelectorAll('.big-year span')], nav = $('.eras'), intro = $('.intro');
   const all = [...new Set([...life, ...egypt, ...figures].map(x => x[0]))].sort();
   const to = { khamaseen: ['#khamaseen', 'الخماسين', 'Khamaseen'], saad: ['#streets', 'سعد زغلول', 'Saad Zaghloul'] };
-  track.innerHTML = '<p class="hush">' + two('ثمانية عشر عامًا، ولا متحف يحفظ أعماله', 'Eighteen years without a museum') + '</p>' + all.map(y => {
+  track.innerHTML = '<p class="hush">' + two('ظلت أعماله ثمانية عشر عامًا بلا متحف', 'Eighteen years without a museum') + '</p>' + all.map(y => {
     const L = life.filter(x => x[0] === y), E = egypt.filter(x => x[0] === y), F = figures.filter(x => x[0] === y);
     return `<article data-y="${y}">${E.map(x => `<div class="up"><p>${two(x[1], x[2])}</p>${L.length ? '' : `<b>${two(ar(y), y)}</b>`}</div>`).join('')}${F.map(x => {
       const i = works.findIndex(w => w.id === x[3]), w = works[i], n = w ? [w.ar, w.en] : to[x[3]].slice(1);

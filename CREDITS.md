@@ -23,6 +23,12 @@ Mokhtar died in 1934. The photographs of his work come from Wikimedia Commons an
 | `img/nahdaside.webp`, `img/dots.json` | Egypt's Awakening, side | لا روسا | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Commons: "Nahdet Masr estatue 00 (1).JPG" |
 | `img/farewell.webp` | Egypt's Awakening, black and white | Fortepan 93182 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [Commons](https://commons.wikimedia.org/wiki/Category:Egypt%27s_Renaissance_statue) |
 
+| `img/memorial.webp`, `img/door.webp`, `img/hall-facade.webp` | Memorial room, door and façade | Mohamed shokry algarnosy | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Commons: "متحف محمود مختار4653" 16, 14 and 12. Cropped, denoised, brightened |
+| `img/studio.webp` | Mokhtar in his studio | Unknown | Public domain, per Ukrainian Wikipedia | [Page](https://uk.wikipedia.org/wiki/Файл:Махмуд_Мухтар.jpg) |
+| `img/site.webp` | Egypt's Awakening being carved | Unknown | Public domain | Commons: "На будівництві Пробудження Єгипту.jpg" |
+
+Sound: Munira al-Mahdiyya, "Aldahre Kata Awsali", Baidaphon, about 1914. Public domain, streamed from [Commons](https://commons.wikimedia.org/wiki/File:Aldahre_Kata_Awsali_(c._1914).ogg).
+
 Maps: streets, water and gardens © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL (`js/mapdata.js`).
 
 Icons: Lucide, ISC licence.

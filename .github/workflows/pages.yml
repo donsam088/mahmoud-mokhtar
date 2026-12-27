@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_run:
+    workflows: [Hang approved work]
+    types: [completed]
 permissions:
   contents: read
   pages: write
@@ -18,6 +21,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Stamp scripts and styles so browsers never mix versions
         run: |
           V=${GITHUB_SHA::8}

@@ -1,6 +1,5 @@
 // Scene 1: a block of Aswan granite. Dragging carves his name; scrolling finishes the work.
-import { strike } from './sound.js';
-import { context, program, texture, bind, fit, whileVisible, progress, still, NOISE } from './gl.js';
+import { context, program, texture, bind, fit, whileVisible, progress, still, image, NOISE } from './gl.js';
 
 const HEAD = 'precision highp float;varying vec2 v;uniform float A;' + NOISE;
 // The rock is computed once per size, then only lit per frame.
@@ -35,6 +34,7 @@ export async function stone(section, canvas) {
   if (!gl) { section.classList.add('flat'); return; }
   await Promise.race([document.fonts.load('700 200px "Reem Kufi"', 'مختار'), new Promise(r => setTimeout(r, 2500))]);
 
+  const medal = await image('img/medal.webp').catch(() => null);
   const bakeH = program(gl, BAKE_HEIGHT), bakeC = program(gl, BAKE_COLOUR), light = program(gl, LIGHT);
   const text = document.createElement('canvas'), mask = document.createElement('canvas');
   const t = text.getContext('2d'), m = mask.getContext('2d');
@@ -54,18 +54,18 @@ export async function stone(section, canvas) {
   function letter() {
     t.fillStyle = '#000'; t.fillRect(0, 0, W, H);
     t.textAlign = 'center'; t.textBaseline = 'alphabetic'; t.direction = 'rtl';
-    const lines = W < H ? ['محمود', 'مختار'] : ['مختار'];
+    const lines = ['محمود', 'مختار'], tall = W < H, cx = W * (tall ? .5 : .31), room = W * (tall ? .84 : .54);
     let size = H;
     const wide = () => Math.max(...lines.map(l => t.measureText(l).width));
-    do { size *= .96; t.font = `700 ${size}px "Reem Kufi", sans-serif`; } while (wide() > W * .82 || size * lines.length > H * (lines.length > 1 ? .62 : .78));
+    do { size *= .96; t.font = `700 ${size}px "Reem Kufi", sans-serif`; } while (wide() > room || size * 2 > H * (tall ? .46 : .98));
+    if (medal) { const h = H * (tall ? .33 : .74), w = h * medal.width / medal.height; t.drawImage(medal, tall ? (W - w) / 2 : W * .80 - w / 2, H * (tall ? .10 : .07), w, h); }
     // Edge softness comes from stacked strokes, so every browser gives the same bevel.
     const soft = size / 70; t.lineJoin = 'round';
     lines.forEach((l, i) => {
-      const b = t.measureText(l), mid = H * (lines.length > 1 ? .33 + i * .3 : .47);
-      const y = mid + (b.actualBoundingBoxAscent - b.actualBoundingBoxDescent) / 2;
+      const b = t.measureText(l), mid = H * (tall ? .53 + i * .2 : .27 + i * .37), y = mid + (b.actualBoundingBoxAscent - b.actualBoundingBoxDescent) / 2;
       for (let k = 6; k >= 0; k--) {
         const g = Math.round(255 * (1 - k / 7)); t.strokeStyle = t.fillStyle = `rgb(${g},${g},${g})`;
-        t.lineWidth = Math.max(.01, k * soft * .55); if (k) t.strokeText(l, W / 2, y); else t.fillText(l, W / 2, y);
+        t.lineWidth = Math.max(.01, k * soft * .55); if (k) t.strokeText(l, cx, y); else t.fillText(l, cx, y);
       }
     });
     upload(texT, text);
@@ -106,7 +106,7 @@ export async function stone(section, canvas) {
     const r = canvas.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
     aim[0] = x; aim[1] = 1 - y; touched = true;
     if (!cut) { last = null; return; }
-    section.classList.add('begun'); strike();
+    section.classList.add('begun');
     const n = last ? Math.max(1, Math.ceil(Math.hypot((x - last[0]) * W, (y - last[1]) * H) / 22)) : 1, a = last || [x, y];
     for (let i = 1; i <= n; i++) chip((a[0] + (x - a[0]) * i / n) * W, (a[1] + (y - a[1]) * i / n) * H, Math.min(W, H) * .085);
     last = [x, y];
@@ -121,7 +121,7 @@ export async function stone(section, canvas) {
     first ||= now;
     const p = progress(section);
     // The first letter opens on its own as an invitation; scrolling carves the rest.
-    if (!still) sweep(Math.max(Math.min(.24, (now - first - 500) / 5200), Math.min(1, p * 1.5)));
+    if (!still) sweep(Math.max(Math.min(.40, (now - first - 500) / 5200), Math.min(1, p * 1.5)));
     if (!touched || p > .05) { aim[0] = .96 - .9 * Math.max(swept, .1); aim[1] = .76; }
     for (const i of [0, 1]) lamp[i] += (aim[i] - lamp[i]) * (still ? 1 : .1);
     section.classList.toggle('done', swept >= 1);
