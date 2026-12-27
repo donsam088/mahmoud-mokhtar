@@ -9,7 +9,7 @@ import { flip, has, notebook, onChange } from './visit.js';
 import { works, others } from './works.js';
 import { life } from './life.js';
 
-const $ = s => document.querySelector(s), root = document.documentElement;
+const $ = s => document.querySelector(s), bar = document.querySelector('header'), root = document.documentElement;
 const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const isAr = () => root.lang === 'ar';
 let current = 0, gallery, tour, leaf;
@@ -28,7 +28,7 @@ function labels() {
   document.querySelectorAll('#index button').forEach((b, i) => { b.textContent = a ? works[i].ar : works[i].en; });
   document.querySelectorAll('[data-label-ar]').forEach(e => e.setAttribute('aria-label', a ? e.dataset.labelAr : e.dataset.labelEn));
   document.title = a ? 'محمود مختار' : 'Mahmoud Mokhtar';
-  caption(current); tour?.write(); leaf?.(); sayLabel();
+  caption(current); tour?.write(); leaf?.(); sayLabel(); sayWhere();
 }
 function language(l) {
   const y = scrollY / (root.scrollHeight - innerHeight || 1);
@@ -69,16 +69,29 @@ onChange(() => caption(current));
 leaf = notebook($('#visit'), () => root.lang === 'ar' ? 'ar' : 'en');
 const sayBtn = $('#sound'); function sayLabel() { const o = sayBtn.getAttribute('aria-pressed') === 'true'; sayBtn.textContent = isAr() ? (o ? 'أسكت الصوت' : 'شغّل الصوت') : (o ? 'Sound off' : 'Sound on'); }
 sayBtn.onclick = () => { sayBtn.setAttribute('aria-pressed', toggle()); sayLabel(); };
-const menu = $('#menu'), shut = () => { document.body.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); };
-menu.onclick = () => menu.setAttribute('aria-expanded', document.body.classList.toggle('open'));
-document.querySelectorAll('header a').forEach(a => a.addEventListener('click', shut));
+const menu = $('#chapters'), links = [...menu.querySelectorAll('li a')], pics = [...menu.querySelectorAll('.stage img')];
+function preview(i) {
+  menu.style.setProperty('--field', links[i].dataset.field);
+  pics.forEach((p, k) => { if (k === i && !p.src) p.src = p.dataset.src; p.classList.toggle('on', k === i); });
+}
+function openMenu() {
+  const i = Math.max(0, links.findIndex(a => a.hash === '#' + (bar.dataset.at || 'block')));
+  links.forEach((a, k) => a.toggleAttribute('aria-current', k === i)); preview(i); menu.showModal(); links[i].focus({ preventScroll: true });
+}
+$('#menu').onclick = openMenu; $('#here').onclick = openMenu; menu.querySelector('.close').onclick = () => menu.close();
+links.forEach((a, i) => { a.onpointerenter = a.onfocus = () => preview(i); a.onclick = e => { e.preventDefault(); menu.close(); document.querySelector(a.hash).scrollIntoView({ behavior: 'instant' }); history.replaceState(null, '', a.hash); }; });
+function sayWhere() { const i = links.findIndex(a => a.hash === '#' + bar.dataset.at); $('#here').textContent = i > 0 ? links[i].querySelector('strong ' + (isAr() ? '.ar' : '.en')).textContent : ''; }
 
 let saved; try { saved = localStorage.getItem('mokhtar-lang'); } catch {}
 if (saved === 'en') language('en'); else labels();
 
-// The header takes its colour from the field underneath it.
-const bar = $('header'), fields = [...document.querySelectorAll('[data-bar]')];
-const tint = () => { const f = fields.findLast(s => s.getBoundingClientRect().top <= 36); if (f) bar.dataset.on = f.dataset.bar; const id = f.id; if (bar.dataset.at !== id) { bar.dataset.at = id; document.querySelectorAll('nav a').forEach(a => a.toggleAttribute('aria-current', a.hash === '#' + id)); } bar.classList.toggle('away', $('footer').getBoundingClientRect().top < -30); };
+const fields = [...document.querySelectorAll('[data-bar]')], line = $('#line');
+const tint = () => {
+  const f = fields.findLast(s => s.getBoundingClientRect().top <= 36);
+  line.style.transform = `scaleX(${scrollY / (root.scrollHeight - innerHeight || 1)})`;
+  if (!f) return; bar.dataset.on = f.dataset.bar;
+  if (bar.dataset.at !== f.id) { bar.dataset.at = f.id; sayWhere(); }
+};
 addEventListener('scroll', tint, { passive: true }); tint();
 
 stone($('#block'), $('#block canvas'));

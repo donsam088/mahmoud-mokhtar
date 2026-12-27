@@ -7,25 +7,35 @@
 <meta name="description" content="محمود مختار، نحّات نهضة مصر. موقع مفتوح المصدر عن حياته وأعماله. Mahmoud Mokhtar, sculptor of Egypt’s Awakening.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" href="fonts/reem-kufi-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/amiri-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="line"></div>
 <header>
   <a href="#block" class="home"><span class="ar">مختار</span><span class="en">Mokhtar</span></a>
-  <nav>
-    <a href="#man"><span class="ar">الرجل</span><span class="en">The man</span></a>
-    <a href="#khamaseen"><span class="ar">الخماسين</span><span class="en">Khamaseen</span></a>
-    <a href="#awakening"><span class="ar">نهضة مصر</span><span class="en">Awakening</span></a>
-    <a href="#streets"><span class="ar">في الميادين</span><span class="en">Monuments</span></a>
-    <a href="#works"><span class="ar">الأعمال</span><span class="en">Works</span></a>
-    <a href="#museum"><span class="ar">المتحف</span><span class="en">Museum</span></a>
-    <a href="#visit"><span class="ar">الزيارة</span><span class="en">Visit</span></a>
-    <a href="#sources"><span class="ar">المراجع</span><span class="en">References</span></a>
-  </nav>
-  <button id="sound" type="button" aria-pressed="false"></button>
-  <button id="lang" type="button"><span class="ar" lang="en">English</span><span class="en" lang="ar">العربية</span></button>
-  <button id="menu" type="button" aria-expanded="false"><span class="ar">الفصول</span><span class="en">Chapters</span></button>
+  <button id="here" type="button"></button>
+  <div class="tools">
+    <button id="sound" type="button" aria-pressed="false"></button>
+    <button id="lang" type="button"><span class="ar" lang="en">English</span><span class="en" lang="ar">العربية</span></button>
+    <button id="menu" type="button" aria-haspopup="dialog"><i aria-hidden="true"></i><span class="ar">الفصول</span><span class="en">Chapters</span></button>
+  </div>
 </header>
+<dialog id="chapters" data-label-ar="فصول الموقع" data-label-en="Chapters">
+  <button class="close" type="button"><span class="ar">أغلق</span><span class="en">Close</span></button>
+  <nav><ol>
+      <li><a href="#block" data-field="#8d5147"><b><span class="ar">١</span><span class="en">1</span></b><strong><span class="ar">الحجر</span><span class="en">The stone</span></strong><small><span class="ar">اكشف الاسم بيدك</span><span class="en">Uncover the name by hand</span></small></a></li>
+      <li><a href="#man" data-field="#1c3f7c"><b><span class="ar">٢</span><span class="en">2</span></b><strong><span class="ar">الرجل</span><span class="en">The man</span></strong><small><span class="ar">سيرة، من الترعة إلى باريس</span><span class="en">A life, from the canal to Paris</span></small></a></li>
+      <li><a href="#khamaseen" data-field="#a9713f"><b><span class="ar">٣</span><span class="en">3</span></b><strong><span class="ar">الخماسين</span><span class="en">Khamaseen</span></strong><small><span class="ar">امرأة تمشي في العاصفة</span><span class="en">A woman walking into the storm</span></small></a></li>
+      <li><a href="#awakening" data-field="#152a5c"><b><span class="ar">٤</span><span class="en">4</span></b><strong><span class="ar">نهضة مصر</span><span class="en">Egypt’s Awakening</span></strong><small><span class="ar">ستة آلاف وخمسمئة ضوء، ثم الشروق</span><span class="en">6,500 lights, then sunrise</span></small></a></li>
+      <li><a href="#streets" data-field="#6b3230"><b><span class="ar">٥</span><span class="en">5</span></b><strong><span class="ar">في الميادين</span><span class="en">In the squares</span></strong><small><span class="ar">القاهرة والإسكندرية</span><span class="en">Cairo and Alexandria</span></small></a></li>
+      <li><a href="#works" data-field="#2a201f"><b><span class="ar">٦</span><span class="en">6</span></b><strong><span class="ar">الأعمال</span><span class="en">The works</span></strong><small><span class="ar">أحد عشر تمثالًا ومصباح في يدك</span><span class="en">Eleven sculptures and a lamp in your hand</span></small></a></li>
+      <li><a href="#museum" data-field="#4a3730"><b><span class="ar">٧</span><span class="en">7</span></b><strong><span class="ar">المتحف</span><span class="en">The museum</span></strong><small><span class="ar">تجوّل بين الغرف</span><span class="en">Walk through the rooms</span></small></a></li>
+      <li><a href="#visit" data-field="#8f4f45"><b><span class="ar">٨</span><span class="en">8</span></b><strong><span class="ar">الزيارة</span><span class="en">Your visit</span></strong><small><span class="ar">مسار في المدينة ودفتر تحمله معك</span><span class="en">A city trail and a notebook to carry</span></small></a></li>
+      <li><a href="#sources" data-field="#3d4a4a"><b><span class="ar">٩</span><span class="en">9</span></b><strong><span class="ar">الفهرس والمراجع</span><span class="en">Catalogue and references</span></strong><small><span class="ar">كل عمل وكل مصدر في مكان واحد</span><span class="en">Every work and source in one place</span></small></a></li>
+  </ol></nav>
+  <div class="stage" aria-hidden="true"><img data-src="img/river.webp" alt=""><img data-src="img/portrait.webp" alt=""><img data-src="img/khamaseen.webp" alt=""><img data-src="img/nahdaside.webp" alt=""><img data-src="img/saad-cairo.webp" alt=""><img data-src="img/banks.webp" alt=""><img data-src="img/sheikh.webp" alt=""><img data-src="img/ibnbalad.webp" alt=""><img data-src="img/seated.webp" alt=""></div>
+</dialog>
 <main>
 <section id="block" data-bar="light">
   <div class="pin">
