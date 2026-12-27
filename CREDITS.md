@@ -29,6 +29,9 @@ Mokhtar died in 1934. The photographs of his work come from Wikimedia Commons an
 | `img/salon.webp` | Sculpture hall, Salon des Artistes Français, 28 May 1920 | Auguste Léon, Musée départemental Albert-Kahn, A21454X | CC0 | Commons: "Le Salon des artistes français au Grand Palais, la sculpture - A21454X.jpg". Cropped, denoised, brightened |
 | `img/award.webp` | Medal of the Salon, 1901, by Daniel Dupuis. Not Mokhtar's own | Smithsonian American Art Museum, 1970.215 | CC0 | Commons. Cut out |
 | `img/gallery.webp` | Bernheim-Jeune gallery, about 1910 | Unknown | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Bernheim_Jeune,_Paris,_1910.jpg). Cropped |
+| `img/old-sphinx.webp` | Great Sphinx of Giza | Petar Milošević | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Great_Sphinx_(أبو_الهول).jpg). Cropped |
+| `img/old-nefertiti.webp` | Bust of Nefertiti | Ywpark2003 | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Nefertiti_Bust_Neues_Museum_Berlin.jpg). Cropped |
+| `img/old-thinker.webp` | Rodin, The Thinker | Thibsweb | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:The_Thinker_in_the_Jardin_du_Musée_Rodin,_Paris_March_2014.jpg). Cropped |
 
 Sound: "Bashraf Kuzum, maqam Hijaz", parts 1 and 2. Egyptian musicians on oud, qanun, nay and violin. Odeon, *Musik des Orients*, 1931, edited by E. M. von Hornbostel. Marked public domain on Commons: [part 1](https://commons.wikimedia.org/wiki/File:Baschrav_Kuzum_Maqam_Hijaz_part_1_(1931).ogg), [part 2](https://commons.wikimedia.org/wiki/File:Baschrav_Kuzum_Maqam_Hijaz_part_2_(1931).ogg). Streamed, not copied here.
 

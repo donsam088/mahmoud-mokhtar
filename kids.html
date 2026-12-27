@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><title>ورشة الصغار، محمود مختار</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ورشة للأطفال: شكّل الطين، واكتشف «نهضة مصر» بالمصباح، ورتّب التماثيل من الأقدم إلى الأحدث. A children’s workshop: shape clay, explore a statue by torchlight, and put statues in order of age.">
+<meta property="og:title" content="ورشة الصغار، محمود مختار"><meta property="og:image" content="https://donsam088.github.io/mahmoud-mokhtar/img/card.jpg"><meta name="theme-color" content="#e4ddcd">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="kids.css">
+</head>
+<body>
+<nav class="kbar"><a href="./"><span class="ar">محمود مختار</span><span class="en">Mahmoud Mokhtar</span></a><button id="lang" type="button"><span class="ar">EN</span><span class="en">ع</span></button></nav>
+
+<section class="pottery">
+  <div class="lead">
+    <h1><span class="ar">ورشة الصغار</span><span class="en">The children’s workshop</span></h1>
+    <p><span class="ar">كان محمود مختار ولدًا يجلس على حافة الترعة في قريته، ويصنع من طينها فلاحين وحيوانات. ولما كبر نحت «نهضة مصر» من الجرانيت. هذه قطعة طين لك، فابدأ من حيث بدأ.</span><span class="en">As a boy, Mahmoud Mokhtar sat by the canal in his village and made farmers and animals out of its mud. When he grew up he carved Egypt’s Awakening in granite. Here is a lump of clay. Begin where he began.</span></p>
+  </div>
+  <div class="wheel"><canvas id="clay" data-ar="قطعة طين تُشكَّل باللمس" data-en="A lump of clay to shape by touch"></canvas>
+    <div class="turns"><button type="button" id="left" data-ar="أدر الطين" data-en="Turn the clay"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg></button><button type="button" id="right" data-ar="أدره إلى الجهة الأخرى" data-en="Turn it the other way"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg></button></div>
+    <p id="help" role="status"></p></div>
+  <div class="bench2">
+    <p class="idea"><span><span class="ar">اصنع:</span><span class="en">Make:</span></span> <strong id="idea"></strong> <button type="button" id="other"><span class="ar">فكرة أخرى</span><span class="en">Another idea</span></button></p>
+    <div class="ktools" role="group" data-ar="الأدوات" data-en="Tools"><button type="button" data-tool="pull" aria-pressed="true"><span class="ar">اسحب</span><span class="en">Pull</span></button><button type="button" data-tool="add" aria-pressed="false"><span class="ar">زِد</span><span class="en">Add</span></button><button type="button" data-tool="dent" aria-pressed="false"><span class="ar">اضغط</span><span class="en">Press</span></button><button type="button" data-tool="smooth" aria-pressed="false"><span class="ar">نعّم</span><span class="en">Smooth</span></button><button type="button" data-tool="eye" aria-pressed="false"><span class="ar">عين</span><span class="en">Eye</span></button></div>
+    <div class="row2"><div class="sizes" role="group" data-ar="حجم الأصبع" data-en="Finger size"><button type="button" data-size=".24" aria-pressed="false" data-ar="صغير" data-en="Small"><i style="--d:10px"></i></button><button type="button" data-size=".42" aria-pressed="true" data-ar="متوسط" data-en="Medium"><i style="--d:18px"></i></button><button type="button" data-size=".72" aria-pressed="false" data-ar="كبير" data-en="Large"><i style="--d:28px"></i></button></div>
+    <button type="button" id="mirror" aria-pressed="true"><span class="ar">الجانبان معًا</span><span class="en">Both sides together</span></button></div>
+    <div class="row2 stones2" role="group" data-ar="الخامة" data-en="Material"><button type="button" data-matter="clay" aria-pressed="true"><span class="ar">طين</span><span class="en">Clay</span></button><button type="button" data-matter="granite" aria-pressed="false"><span class="ar">جرانيت</span><span class="en">Granite</span></button><button type="button" data-matter="bronze" aria-pressed="false"><span class="ar">برونز</span><span class="en">Bronze</span></button></div>
+    <div class="row2 quiet"><button type="button" id="undo"><span class="ar">تراجع</span><span class="en">Undo</span></button><button type="button" id="fresh"><span class="ar">طين جديد</span><span class="en">New clay</span></button></div>
+    <div class="sign"><input id="who" maxlength="24" autocomplete="off" data-ar="اسمك الأول على القاعدة" data-en="Your first name, for the base"><button type="button" id="save"><span class="ar">احفظ الصورة</span><span class="en">Save the picture</span></button><button type="button" id="share"><span class="ar">شارك</span><span class="en">Share</span></button></div>
+    <p class="note2" id="saved" role="status"><span class="ar">يبقى تمثالك واسمك في جهازك، ولا يصل إلينا شيء.</span><span class="en">Your statue and your name stay on your device. Nothing is sent to us.</span></p>
+  </div>
+</section>
+
+<section class="cave">
+  <div class="cave-text"><h2><span class="ar">مصباح المكتشف</span><span class="en">The explorer’s torch</span></h2><p><span class="ar">التمثال في الظلام، ومعك مصباح. ابحث عن ثلاثة أشياء والمسها.</span><span class="en">The statue is in the dark and you have a torch. Find three things and touch them.</span></p><ol id="clues"></ol><p id="torch-end" hidden><span class="ar">عرفت الآن حكاية «نهضة مصر» كلها: بلد قديم يصحو من نومه.</span><span class="en">Now you know the whole story of Egypt’s Awakening: an old country waking up.</span></p></div>
+  <div class="cave-pic"><div id="dark" data-ar="تمثال نهضة مصر في الظلام" data-en="Egypt’s Awakening in the dark"><img class="dim" src="img/nahda.webp" width="1171" height="1900" loading="lazy" alt=""><img class="lit" src="img/nahda.webp" width="1171" height="1900" loading="lazy" alt=""></div></div>
+</section>
+
+<section class="ages"><h2><span class="ar">من الأقدم؟</span><span class="en">Which is the oldest?</span></h2><p id="ask" role="status"></p><ol id="shelf"></ol><button type="button" id="again" hidden><span class="ar">العب مرة أخرى</span><span class="en">Play again</span></button></section>
+
+<footer class="kfoot"><p><span class="ar">التماثيل الحقيقية تنتظرك في متحف محمود مختار بالقاهرة.</span><span class="en">The real statues are waiting for you at the Mahmoud Mokhtar Museum in Cairo.</span> <a href="./#visit"><span class="ar">كيف تزوره</span><span class="en">How to visit</span></a></p>
+<p class="small"><span class="ar">الصور:</span><span class="en">Pictures:</span> <a href="https://commons.wikimedia.org/wiki/File:Great_Sphinx_(أبو_الهول).jpg"><span class="ar">أبو الهول</span><span class="en">The Sphinx</span></a>, <bdi>Petar Milošević, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></bdi>. <a href="https://commons.wikimedia.org/wiki/File:Nefertiti_Bust_Neues_Museum_Berlin.jpg"><span class="ar">نفرتيتي</span><span class="en">Nefertiti</span></a>, <bdi>Ywpark2003, CC0</bdi>. <a href="https://commons.wikimedia.org/wiki/File:The_Thinker_in_the_Jardin_du_Musée_Rodin,_Paris_March_2014.jpg"><span class="ar">المفكر</span><span class="en">The Thinker</span></a>, <bdi>Thibsweb</bdi>. <span class="ar">قُصّت الصور.</span><span class="en">Cropped.</span></p></footer>
+<script type="module" src="js/kids.js"></script>
+</body></html>

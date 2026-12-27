@@ -91,7 +91,7 @@ function openMenu() {
   links.forEach((a, k) => a.toggleAttribute('aria-current', k === i)); preview(i); menu.showModal(); links[i].focus({ preventScroll: true });
 }
 $('#menu').onclick = openMenu; $('#here').onclick = openMenu; menu.querySelector('.close').onclick = () => menu.close();
-links.forEach((a, i) => { a.onpointerenter = a.onfocus = () => preview(i); a.onclick = e => { e.preventDefault(); menu.close(); document.querySelector(a.hash).scrollIntoView({ behavior: 'instant' }); history.replaceState(null, '', a.hash); }; });
+links.forEach((a, i) => { a.onpointerenter = a.onfocus = () => preview(i); a.onclick = e => { if (!a.hash) return; e.preventDefault(); menu.close(); document.querySelector(a.hash).scrollIntoView({ behavior: 'instant' }); history.replaceState(null, '', a.hash); }; });
 function sayWhere() { const i = links.findIndex(a => a.hash === '#' + bar.dataset.at); $('#here').textContent = i > 0 ? links[i].querySelector('strong ' + (isAr() ? '.ar' : '.en')).textContent : ''; }
 
 let saved; try { saved = localStorage.getItem('mokhtar-lang'); } catch {}
