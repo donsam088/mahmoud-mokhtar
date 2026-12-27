@@ -29,3 +29,4 @@ h1,.cave h2,.ages h2{font-family:var(--kufi)}
 #again{min-height:52px;padding:0 24px;margin-top:22px;background:#54402f;color:#fff6ee;font:600 17px/1 var(--ui)}
 .kfoot{background:#54402f;color:#f4ede4;padding:44px var(--gut);text-align:center}.small{font:400 13px/1.8 var(--ui);opacity:.85;margin-top:16px}
 @media(max-width:860px){.pottery{grid-template:"lead" "wheel" "bench"/minmax(0,1fr);padding-top:66px;gap:12px}.lead p{font-size:18px;line-height:1.45}.lead h1{font-size:44px}.wheel{height:52svh;min-height:330px}.ktools{gap:6px}.ktools button{font-size:16px;min-height:58px}.cave{grid-template-columns:minmax(0,1fr)}#dark{height:auto;width:min(100%,58svh)}#shelf{grid-template-columns:1fr 1fr}}
+.pottery.flat{min-height:0;grid-template:"lead" auto/minmax(0,1fr)}.sorry{display:none;margin-top:1em;font-weight:700}.flat .sorry{display:block}
