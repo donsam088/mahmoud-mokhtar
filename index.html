@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>محمود مختار</title>
+<meta name="claude:search" content="Interactive website about the Egyptian sculptor Mahmoud Mokhtar, in Arabic and English. The visitor carves his name out of a granite block, scrolls through a sandstorm around the statue Al-Khamaseen, and moves a lamp around nine of his sculptures in a dark room.">
+<meta name="description" content="محمود مختار، نحّات نهضة مصر. موقع مفتوح المصدر عن حياته وأعماله. Mahmoud Mokhtar, sculptor of Egypt’s Awakening.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" href="fonts/reem-kufi-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a href="#block"><span class="ar">مختار</span><span class="en">Mokhtar</span></a>
+  <a href="#man"><span class="ar">الرجل</span><span class="en">The man</span></a>
+  <a href="#khamaseen"><span class="ar">الخماسين</span><span class="en">Khamaseen</span></a>
+  <a href="#works"><span class="ar">الأعمال</span><span class="en">The works</span></a>
+  <a href="#sources"><span class="ar">المصادر</span><span class="en">Sources</span></a>
+  <button id="lang" type="button"><span class="ar" lang="en">English</span><span class="en" lang="ar">العربية</span></button>
+</header>
+<main>
+<section id="block" data-bar="light">
+  <div class="pin">
+    <canvas role="img" data-label-ar="كتلة جرانيت وردي يظهر منها اسم مختار منحوتًا" data-label-en="A block of rose granite with the name Mokhtar emerging from it in Arabic"></canvas>
+    <div class="foot">
+      <h1><span class="ar">محمود مختار<br>١٨٩١ – ١٩٣٤</span><span class="en">Mahmoud Mokhtar<br>1891 – 1934</span></h1>
+      <p><span class="ar">اسحب على الحجر لتنحت اسمه</span><span class="en">Drag across the stone to carve his name</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="man" data-bar="light">
+  <div>
+    <h2><span class="ar">بدأ بطين الترعة وانتهى بجرانيت أسوان</span><span class="en">He began with canal mud and ended with Aswan granite</span></h2>
+    <p class="ar">وُلد في طنبارة، من قرى المحلة الكبرى، سنة ١٨٩١. كان يجلس على الترعة ويصنع من طينها الفلاحين والحيوانات والزرع.</p>
+    <p class="en">He was born in 1891 in Tanbara, a village near Mahalla al-Kubra. He sat by the canal and shaped its mud into farmers, animals and crops.</p>
+    <p class="ar">فُتحت مدرسة الفنون الجميلة في القاهرة سنة ١٩٠٨ فكان في دفعتها الأولى، ثم أكمل دراسته في باريس. وحين اختار مادة تمثاله الأكبر، ترك البرونز وطلب الجرانيت، لأن أجداده نحتوا فيه.</p>
+    <p class="en">When Cairo’s School of Fine Arts opened in 1908 he was in its first class, and he finished his training in Paris. For his greatest statue he passed over bronze and asked for granite, because his ancestors had carved in it.</p>
+    <p class="ar">سأله صحفي عن صعوبة العمل. ضرب الحجر مرتين، فطار الشرر وانكسر الإزميل في يده. وقال إن هذا يحدث كل يوم.</p>
+    <p class="en">A journalist asked him how hard the work was. He struck the stone twice, sparks flew, and the chisel broke in his hand. This, he said, happens every day.</p>
+  </div>
+  <img src="img/portrait.webp" width="570" height="772" loading="lazy" alt="محمود مختار بقبعة البيريه، صورة جانبية. Mahmoud Mokhtar in a beret, in profile.">
+</section>
+
+<section id="khamaseen" data-bar="dark">
+  <div class="pin">
+    <canvas role="img" data-label-ar="تمثال الخماسين: فلاحة تنحني في وجه عاصفة رملية" data-label-en="Al-Khamaseen: a peasant woman leaning into a sandstorm"></canvas>
+    <div class="say">
+      <p class="torn ar">رياح الخماسين تأتي من الصحراء، تملأ العين بالرمل، وتقتلع كل ما ليس له جذر</p>
+      <p class="torn en">The khamaseen comes off the desert, fills the eyes with sand, and tears up whatever has no roots</p>
+    </div>
+    <div class="stay">
+      <h2><span class="ar">وهي ثابتة</span><span class="en">She holds</span></h2>
+      <p class="ar">«الخماسين»، ١٩٢٩. لفّ مختار جسد الفلاحة كله في ثوب واحد يملؤه الهواء، فصار الحجر الساكن هو الذي يريك الريح.</p>
+      <p class="en">Al-Khamaseen, 1929. Mokhtar wrapped the peasant woman’s whole body in one wind-filled robe, so it is the motionless stone that shows you the wind.</p>
+    </div>
+  </div>
+</section>
+
+<section id="works" data-bar="light">
+  <div class="pin">
+    <canvas role="img" data-label-ar="تمثال في غرفة مظلمة يضيئه مصباح تحركه" data-label-en="A sculpture in a dark room, lit by a lamp you move"></canvas>
+    <div class="label" aria-live="polite">
+      <h2 id="w-title"></h2><p id="w-meta"></p><p id="w-text"></p><a id="w-photo" href="#sources"></a>
+    </div>
+    <ul id="index" data-label-ar="قائمة الأعمال" data-label-en="List of works"></ul>
+    <div id="steps">
+      <button id="prev" type="button"><span class="ar">السابق</span><span class="en">Previous</span></button>
+      <button id="next" type="button"><span class="ar">التالي</span><span class="en">Next</span></button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="sources" data-bar="dark">
+  <h2><span class="ar">زُره، وراجعنا</span><span class="en">Visit him, and check our work</span></h2>
+  <div class="cols">
+    <div>
+      <h3><span class="ar">المتحف</span><span class="en">The museum</span></h3>
+      <p class="ar">متحف محمود مختار في الجزيرة بالقاهرة، من تصميم رمسيس ويصا واصف. وتمثال نهضة مصر أمام جامعة القاهرة في الجيزة.</p>
+      <p class="en">The Mahmoud Mokhtar Museum is on Gezira in Cairo, designed by Ramses Wissa Wassef. Egypt’s Awakening stands before Cairo University in Giza.</p>
+      <p class="ar">تختلف المصادر في سنة افتتاح المتحف: ١٩٥٢ أو ١٩٦٢.</p>
+      <p class="en">Sources disagree on the year the museum opened: 1952 or 1962.</p>
+    </div>
+    <div>
+      <h3><span class="ar">المصادر</span><span class="en">Sources</span></h3>
+      <ul>
+        <li><a href="https://www.youtube.com/watch?v=4zYfO0Zlg_I"><span class="ar">حلقة الدحيح: الفنان الذي نحت آمال شعب</span><span class="en">El-Daheeh episode on Mokhtar (Arabic video)</span></a></li>
+        <li><a href="https://smarthistory.org/mahmoud-moukhtar-bride-nile">Smarthistory, The Bride of the Nile</a></li>
+        <li><a href="https://dafbeirut.org/en/mahmoud-mokhtar">Dalloul Art Foundation, Mahmoud Mokhtar</a></li>
+        <li><a href="https://mathaf.org.qa/en/encyclopedia/artists-biographies/mahmoud-mokhtar/">Mathaf Encyclopedia, Mahmoud Mokhtar</a></li>
+        <li><a href="https://www.safahat.org/books/93974151/2/"><span class="ar">صفحات: محمود مختار، معلومات تاريخية</span><span class="en">Safahat, Mahmoud Mokhtar (Arabic)</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <h3><span class="ar">الصور</span><span class="en">Photographs</span></h3>
+      <ul id="credits"></ul>
+      <ul style="margin-top:.35em">
+        <li><a href="https://commons.wikimedia.org/wiki/File:Al-Khamasin.jpg"><span class="ar">الخماسين</span><span class="en">Al-Khamaseen</span></a>, Wikimedia Commons, Public domain</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Mahmoud_Mokhtar.jpg"><span class="ar">صورة مختار</span><span class="en">Portrait of Mokhtar</span></a>, Wikimedia Commons, Public domain</li>
+      </ul>
+      <p style="margin-top:.8em" class="ar">فصلنا التماثيل عن خلفياتها وأعدنا إضاءتها بالكمبيوتر. الضوء تقدير، لا مسح ثلاثي الأبعاد.</p>
+      <p style="margin-top:.8em" class="en">We cut the sculptures out of their backgrounds and relit them by computer. The light is an estimate, not a 3D scan.</p>
+    </div>
+  </div>
+</footer>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
