@@ -35,11 +35,19 @@ export function museum(section, lang, toWork, book) {
   function go(i) { const r = section.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * (clamp(i, 0, N - 1) + .5) / N, behavior: 'instant' }); }
   $('.c-close').onclick = () => open(at, null);
   addEventListener('keydown', e => { if (e.key === 'Escape' && near) open(at, null); });
+  let grab = null;
+  view.addEventListener('pointerdown', e => { moved = 0; if (near) grab = [e.clientX, e.clientY]; });
+  addEventListener('pointerup', () => { grab = null; });
   view.addEventListener('pointermove', e => {
+    if (near && grab) {
+      const dx = e.clientX - grab[0], dy = e.clientY - grab[1]; grab = [e.clientX, e.clientY]; moved += Math.abs(dx) + Math.abs(dy);
+      const b = rooms[at].look.getBoundingClientRect(), hx = innerWidth / 2 / b.width, hy = view.clientHeight / b.height;
+      spot = [clamp(spot[0] - dx / b.width, hx, 1 - hx), clamp(spot[1] - dy / b.height, .42 * hy, 1 - .58 * hy)]; return;
+    }
     if (e.pointerType === 'mouse') { aim = [e.clientX / innerWidth, e.clientY / innerHeight]; return; }
     if (drag) { const d = e.clientX - drag; drag = e.clientX; moved += Math.abs(d); aim[0] = clamp(aim[0] - d / innerWidth * 1.3); }
   });
-  view.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { drag = e.clientX; moved = 0; } });
+  view.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') drag = e.clientX; });
   addEventListener('pointerup', () => { drag = null; });
   view.addEventListener('click', () => { if (near && moved < 8) open(at, null); });
 

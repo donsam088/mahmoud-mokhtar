@@ -9,7 +9,7 @@ import { museum } from './museum.js';
 import { toggle } from './sound.js';
 import { flip, has, notebook, onChange } from './visit.js';
 import { works, others } from './works.js';
-import { life } from './life.js';
+import { years } from './years.js';
 
 const $ = s => document.querySelector(s), bar = document.querySelector('header'), root = document.documentElement;
 import { icon, name } from './icons.js';
@@ -44,7 +44,7 @@ function language(l) {
 $('#index').innerHTML = works.map(() => '<li><button type="button"></button></li>').join('');
 document.querySelectorAll('#index button').forEach((b, i) => { b.onclick = () => gallery?.go(i); });
 const two = (a, e) => `<span class="ar">${a}</span><span class="en">${e}</span>`;
-$('#life').innerHTML = life.map(([y, a, e]) => `<li><b>${two(ar(y), y)}</b><p>${two(a, e)}</p></li>`).join('');
+years($('#years'));
 const rows = [...works.map((w, i) => ({ ...w, i })), ...others].sort((a, b) => (a.year || '9').localeCompare(b.year || '9'));
 $('#catalogue').innerHTML = rows.map(w => `<tr><td>${two(ar(w.year || ''), w.year || '')}</td><th scope="row"><a href="${w.to || '#works'}" ${w.i >= 0 ? `data-work="${w.i}"` : ''}>${two(w.ar, w.en)}</a></th><td>${two(w.mar, w.men)}</td></tr>`).join('');
 document.querySelectorAll('[data-work]').forEach(x => { x.onclick = e => { if (gallery) { e.preventDefault(); gallery.go(+x.dataset.work); } }; });

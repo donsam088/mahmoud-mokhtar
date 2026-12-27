@@ -11,7 +11,7 @@ export const life = [
   ['1921', 'وافقت الحكومة على إقامة التمثال في ميدان باب الحديد، فعاد لينحته.', 'The government approves a site at Bab al-Hadid square, and he returns to carve it.'],
   ['1922', 'أوقفت الحكومة تمويل نقل الجرانيت من أسوان، ولم يعد إلا بعد عامين.', 'The government stops paying to move the granite from Aswan. The funds return two years later.'],
   ['1925', 'نال جائزة صالون باريس.', 'Wins a prize at the Paris Salon.'],
-  ['1926', 'قُطعت مكافأته بحجة الغياب وهو يعرض في باريس. رفع مذكرة إلى البرلمان، وزاره سعد زغلول في موقع التمثال.', 'His stipend is cut for “absence” while he exhibits in Paris. He petitions parliament, and Saad Zaghloul visits him at the site.'],
+  ['1926', 'قطعت الحكومة مكافأته بحجة الغياب وهو يعرض في باريس. اشتكى إلى البرلمان، وزاره سعد زغلول في موقع التمثال دعمًا له.', 'His stipend is cut for “absence” while he exhibits in Paris. He petitions parliament, and Saad Zaghloul visits him at the site.'],
   ['1928', 'رُفع الستار عن «نهضة مصر» في العشرين من مايو.', 'Egypt’s Awakening is unveiled on 20 May.'],
   ['1929', 'الميدالية الذهبية في القصر الكبير بباريس. ونحت «الخماسين» و«عروس النيل».', 'Gold medal at the Grand Palais in Paris. Makes Khamaseen and Bride of the Nile.'],
   ['1930', 'معرضه الفردي في قاعة برنهايم جون بباريس. وكُلّف بتمثالي سعد زغلول، ثم قاضى الحكومة حين عطّلتهما.', 'Solo show at Bernheim-Jeune in Paris. Commissioned for two statues of Zaghloul, he sues the government when it obstructs them.'],
@@ -21,3 +21,21 @@ export const life = [
   ['1962', 'افتُتح المتحف الحالي في حديقة الحرية، ونُقل إليه رفاته.', 'The present museum opens in Hurriya Garden, and his remains are moved there.'],
   ['2012', 'أُعيد افتتاح المتحف بعد تطويره.', 'The museum reopens after renovation.'],
 ];
+
+// Egypt in the same years. [year, Arabic, English]
+export const egypt = [
+  ['1891', 'مصر تحت الاحتلال البريطاني منذ تسع سنوات.', 'Egypt has been under British occupation for nine years.'],
+  ['1906', 'مذبحة دنشواي. أعدم الإنجليز أربعة فلاحين أمام أهلهم، فاشتعل الغضب في مصر.', 'Denshawai. Four peasants are hanged before their families, and the whole country is angry.'],
+  ['1908', 'افتتاح الجامعة المصرية، وأول مدرسة للفنون الجميلة.', 'The Egyptian University opens, and with it the first school of fine arts.'],
+  ['1914', 'الحرب العالمية الأولى. بريطانيا تفرض الحماية على مصر.', 'The Great War. Britain declares a protectorate over Egypt.'],
+  ['1919', 'ثورة ١٩١٩. نفى الإنجليز سعد زغلول، فثارت مصر كلها.', 'Revolution. Saad Zaghloul is exiled, and the streets fill.'],
+  ['1922', 'بريطانيا تعترف باستقلال مصر بشروط. وبعد أشهر تُكتشف مقبرة توت عنخ آمون.', 'A partial independence in February. In November, the tomb of Tutankhamun.'],
+  ['1923', 'صدور دستور ١٩٢٣. وهدى شعراوي تخلع النقاب في محطة القاهرة.', 'A new constitution. Huda Shaarawi lifts her face veil at Cairo station.'],
+  ['1927', 'وفاة سعد زغلول، زعيم الثورة.', 'Saad Zaghloul dies.'],
+  ['1930', 'إسماعيل صدقي يلغي الدستور.', 'Ismail Sidqi scraps the constitution.'],
+  ['1952', 'ثورة يوليو. الملك يغادر مصر.', 'The July revolution. The king leaves Egypt.'],
+  ['1956', 'آخر جندي بريطاني يغادر القناة.', 'The last British soldier leaves the Canal.'],
+];
+// Works on the line: year, picture, height as a share of the space above it, index in the lamp room.
+export const figures = [['1910', 'ibnbalad', .62, 'ibnbalad'], ['1920', 'nahda', .52, 'nahda'], ['1926', 'siesta', .42, 'siesta'], ['1927', 'sadness', .62, 'sadness'], ['1927', 'sheikh', .6, 'sheikh'], ['1928', 'nahdaside', .84, 'nahda'], ['1928', 'river', .58, 'river'], ['1929', 'khamaseen', .7, 'khamaseen'], ['1929', 'bride', .6, 'bride'], ['1930', 'guardian', .56, 'guardian'], ['1930', 'saad-cairo', .9, 'saad'], ['1955', 'nahda', .8, 'nahda']];
+export const eras = [['1891', '#1c3f7c', 'القرية', 'The village'], ['1902', '#5f4640', 'القاهرة', 'Cairo'], ['1911', '#38495a', 'باريس', 'Paris'], ['1921', '#7f473e', 'الجرانيت', 'Granite'], ['1928', '#8a5628', 'المجد', 'Glory'], ['1934', '#131010', 'الصمت', 'Silence'], ['1952', '#1f5566', 'العودة', 'The return']];
