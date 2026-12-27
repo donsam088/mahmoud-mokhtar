@@ -7,15 +7,15 @@ const HEAD = 'precision highp float;varying vec2 v;uniform float A;' + NOISE;
 const BAKE_HEIGHT = HEAD + `
 vec2 pk(float x){x=clamp(x,0.,.9999)*255.;return vec2(floor(x)/255.,fract(x));}
 void main(){vec2 q=v*vec2(A,1.);
-float r=.62+f(q*5.)*.30+f(q*26.)*.10;
+float r=.62+f(q*5.)*.30+f(q*26.)*.05;
 float t=abs(fract((q.x*.8+q.y)*46.+n(q*9.)*1.6)-.5)*.035+f(q*60.)*.018;
 gl_FragColor=vec4(pk(r),pk(t*8.));}`;
 const BAKE_COLOUR = HEAD + `
 void main(){vec2 q=v*vec2(A,1.)*(A<1.?1.5:1.);float a=n(q*190.)*.7+n(q*83.+9.)*.3,b=n(q*170.+31.),d=n(q*230.+77.)*.75+n(q*110.+5.)*.25,o=f(q*3.);
 vec3 C=mix(vec3(.70,.43,.38),vec3(.80,.56,.49),o);
-C=mix(C,vec3(.80,.77,.75),smoothstep(.56,.70,a)*.65);
-C=mix(C,vec3(.60,.30,.27),smoothstep(.62,.8,b)*.6);
-C=mix(C,vec3(.13,.12,.15),smoothstep(.60,.76,d)*.85);
+C=mix(C,vec3(.80,.77,.75),smoothstep(.54,.74,a)*.42);
+C=mix(C,vec3(.60,.30,.27),smoothstep(.60,.84,b)*.42);
+C=mix(C,vec3(.13,.12,.15),smoothstep(.60,.80,d)*.5);
 gl_FragColor=vec4(C,f(q*22.));}`;
 const LIGHT = `precision highp float;varying vec2 v;uniform float A;uniform sampler2D T,M,H,C;uniform vec2 L,S;
 float ht(vec2 u){vec4 x=texture2D(H,u);float k=smoothstep(.25,.75,texture2D(M,u).r+(texture2D(C,u).a-.5)*.5),b=texture2D(T,u).r;

@@ -3,6 +3,8 @@ import { wind } from './wind.js';
 import { room } from './room.js';
 import { dawn } from './dawn.js';
 import { streets } from './streets.js';
+import { unseen } from './unseen.js';
+import { maps } from './maps.js';
 import { museum } from './museum.js';
 import { toggle } from './sound.js';
 import { flip, has, notebook, onChange } from './visit.js';
@@ -30,7 +32,7 @@ function labels() {
   document.querySelectorAll('#index button').forEach((b, i) => { b.textContent = a ? works[i].ar : works[i].en; });
   document.querySelectorAll('[data-label-ar]').forEach(e => { const t = a ? e.dataset.labelAr : e.dataset.labelEn; if (e.matches('button')) name(e, t); else e.setAttribute('aria-label', t); });
   document.title = a ? 'محمود مختار' : 'Mahmoud Mokhtar';
-  caption(current); tour?.write(); leaf?.(); sayLabel(); sayWhere();
+  caption(current); tour?.write(); leaf?.(); atlas(); sayLabel(); sayWhere();
 }
 function language(l) {
   const y = scrollY / (root.scrollHeight - innerHeight || 1);
@@ -68,6 +70,7 @@ $('#next').onclick = () => gallery?.step(1);
 
 $('#w-keep').onclick = () => flip(works[current].id);
 onChange(() => caption(current));
+const atlas = maps($('#visit'), () => root.lang === 'ar' ? 'ar' : 'en');
 leaf = notebook($('#visit'), () => root.lang === 'ar' ? 'ar' : 'en');
 const sayBtn = $('#sound'); function sayLabel() { const o = sayBtn.getAttribute('aria-pressed') === 'true'; name(sayBtn, isAr() ? 'الصوت' : 'Sound'); sayBtn.innerHTML = icon(o ? 'sound' : 'mute'); }
 sayBtn.onclick = () => { sayBtn.setAttribute('aria-pressed', toggle()); sayLabel(); };
@@ -100,5 +103,6 @@ stone($('#block'), $('#block canvas'));
 wind($('#khamaseen'), $('#khamaseen canvas'));
 tour = museum($('#museum'), () => root.lang === 'ar' ? 'ar' : 'en', id => gallery?.go(works.findIndex(w => w.id === id)), { button: keepButton, flip }); tour.write();
 dawn($('#awakening'), $('#awakening canvas'));
+unseen($('#unseen'), $('#unseen canvas'));
 streets($('#streets'), $('#streets canvas'));
 gallery = await room($('#works'), $('#works canvas'), caption);

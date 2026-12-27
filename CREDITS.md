@@ -23,6 +23,8 @@ Mokhtar died in 1934. The photographs of his work come from Wikimedia Commons an
 | `img/nahdaside.webp`, `img/dots.json` | Egypt's Awakening, side | لا روسا | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Commons: "Nahdet Masr estatue 00 (1).JPG" |
 | `img/farewell.webp` | Egypt's Awakening, black and white | Fortepan 93182 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [Commons](https://commons.wikimedia.org/wiki/Category:Egypt%27s_Renaissance_statue) |
 
+Maps: streets, water and gardens © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL (`js/mapdata.js`).
+
 Icons: Lucide, ISC licence.
 
 Fonts: Reem Kufi, Amiri and Alexandria, SIL Open Font License 1.1 (`fonts/`).
