@@ -32,6 +32,7 @@ Mokhtar died in 1934. The photographs of his work come from Wikimedia Commons an
 | `img/old-sphinx.webp` | Great Sphinx of Giza | Petar Milošević | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Great_Sphinx_(أبو_الهول).jpg). Cropped |
 | `img/old-nefertiti.webp` | Bust of Nefertiti | Ywpark2003 | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Nefertiti_Bust_Neues_Museum_Berlin.jpg). Cropped |
 | `img/old-thinker.webp` | Rodin, The Thinker | Thibsweb | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:The_Thinker_in_the_Jardin_du_Musée_Rodin,_Paris_March_2014.jpg). Cropped |
+| `img/statue3d.bin`, `img/statue3d-front.jpg`, `img/statue3d-side.jpg` | Approximate 3D maquette of Egypt's Awakening, not a scan | Built by code for this site from two photographs, `img/nahda.webp` and `img/nahdaside.webp` (لا روسا) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Outlines extruded, photographs projected |
 
 Sound: "Bashraf Kuzum, maqam Hijaz", parts 1 and 2. Egyptian musicians on oud, qanun, nay and violin. Odeon, *Musik des Orients*, 1931, edited by E. M. von Hornbostel. Marked public domain on Commons: [part 1](https://commons.wikimedia.org/wiki/File:Baschrav_Kuzum_Maqam_Hijaz_part_1_(1931).ogg), [part 2](https://commons.wikimedia.org/wiki/File:Baschrav_Kuzum_Maqam_Hijaz_part_2_(1931).ogg). Streamed, not copied here.
 

@@ -206,3 +206,4 @@ table{width:100%;border-collapse:collapse;font:400 14.5px/1.5 var(--ui)}td,th{pa
 #chapters li a{padding-block:clamp(2px,.6vh,8px)}
 
 #farewell::before{content:"";position:absolute;inset:0;background:linear-gradient(to right,#ececeaeb 0,#ececeacc 26%,#ececea80 40%,#ececea00 62%);-webkit-mask:linear-gradient(#000 55%,#0000 92%);mask:linear-gradient(#000 55%,#0000 92%);pointer-events:none}@media(max-width:860px){#farewell::before{display:none}}
+.turn3d a{pointer-events:auto;display:inline-block;padding:10px 0;font:600 17px/1.4 var(--ui)}
