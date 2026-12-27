@@ -27,7 +27,7 @@ export function museum(section, lang, toWork, book) {
     if (near) {
       $('.c-name').textContent = t(near.name); $('.c-meta').textContent = t(near.meta || {}); $('.c-text').textContent = t(near.text || {});
       const b = $('.c-lamp'); b.hidden = !near.work; b.onclick = () => toWork(near.work);
-      const k = $('.c-keep'); k.hidden = !near.work; k.textContent = book.label(near.work); k.onclick = () => { book.flip(near.work); write(); };
+      const k = $('.c-keep'); k.hidden = !near.work; book.button(k, near.work); k.onclick = () => { book.flip(near.work); write(); };
     }
   }
   function open(i, m) { near = m; if (m) spot = [m.x, m.y]; halls.forEach(h => h.marks.forEach(x => x.el.classList.toggle('on', x === m))); write(); }

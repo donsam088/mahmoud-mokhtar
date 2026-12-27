@@ -1,4 +1,5 @@
 // The visit notebook. Kept in this browser only.
+import { icon, name } from './icons.js';
 import { works } from './works.js';
 let list = []; try { list = JSON.parse(localStorage.getItem('mokhtar-visit')) || []; } catch {}
 list = list.filter(x => x && works.some(w => w.id === x.id));
@@ -17,7 +18,7 @@ export function notebook(el, lang) {
       const w = works.find(k => k.id === x.id), li = document.createElement('li'), lab = document.createElement('label'), box = document.createElement('input'), b = document.createElement('b'), s = document.createElement('small'), del = document.createElement('button');
       box.type = 'checkbox'; box.id = 'seen-' + x.id; box.checked = x.seen; box.onchange = () => { x.seen = box.checked; keep(); };
       b.textContent = L([w.ar, w.en]); s.textContent = L(where(x.id)); lab.append(box, b, s);
-      del.type = 'button'; del.textContent = L(['احذف', 'Remove']); del.setAttribute('aria-label', L(['احذف ', 'Remove ']) + b.textContent); del.onclick = () => flip(x.id);
+      del.type = 'button'; del.className = 'ico'; del.innerHTML = icon('remove'); name(del, L(['احذف ', 'Remove ']) + b.textContent); del.onclick = () => flip(x.id);
       li.append(lab, del); ul.append(li);
     }
     const now = new Date(), tz = { timeZone: 'Africa/Cairo' }, loc = lang() === 'ar' ? 'ar-EG' : 'en-GB', day = now.toLocaleDateString('en', { ...tz, weekday: 'short' });

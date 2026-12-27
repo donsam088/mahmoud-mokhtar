@@ -146,3 +146,12 @@ table{width:100%;border-collapse:collapse;font:400 14.5px/1.5 var(--ui)}td,th{pa
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #block h1{white-space:nowrap}#block .pin::before{content:"";position:absolute;inset:0 0 auto;height:110px;background:linear-gradient(#2a1210b3,#2a121000);pointer-events:none}
 #khamaseen .stay p,.torn{text-shadow:0 0 14px #dba970,0 0 5px #dba970}
+.i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none}
+.ico,.tools .ico,.card .ico,.book .ico{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:44px;min-height:44px;padding:0;font:600 13px/1 var(--ui);text-decoration:none;border-radius:50%;transition:background .2s}.ico .i{width:23px;height:23px}.ico:hover{background:color-mix(in srgb,currentColor 16%,transparent)}.tools .ico:hover{text-decoration:none}
+.tools{gap:4px;margin-inline-end:-10px}.close.ico{margin-inline-end:-10px;position:absolute}.close .i{width:27px;height:27px}#lang{border-radius:22px;padding:0 9px}
+[dir=ltr] #i-flip,[dir=ltr] #prev .i,[dir=ltr] #next .i{transform:scaleX(-1)}
+#chapters li a>b .i{width:24px;height:24px;vertical-align:-.45em}#chapters li a>b{opacity:.9}
+#w-keep{margin-inline-start:-10px;pointer-events:auto}#w-keep[aria-pressed=true],.c-keep[aria-pressed=true]{color:var(--gold)}.card .c-keep[aria-pressed=true]{color:#8f4f45}
+.card{padding-top:8px}.card .c-close{float:inline-end;margin-inline-end:-14px}.card h3{padding-top:12px}.card .ico[hidden],.book .ico[hidden]{display:none}.card .c-keep,.card .c-lamp{margin-inline-start:-10px;margin-inline-end:8px}
+#steps{justify-content:space-between}#steps .ico{text-decoration:none!important}#steps .i{width:30px;height:30px}
+.gap h3 .i{display:block;width:34px;height:34px;margin-bottom:10px;stroke-width:1.4}#visit h2 .i{width:.8em;height:.8em;vertical-align:-.08em;stroke-width:1.5}.cols h3 .i{margin-inline-end:3px}.when{font:400 14px/1.6 var(--ui);margin-top:.8em}.clock{margin:0!important}

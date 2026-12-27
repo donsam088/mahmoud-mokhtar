@@ -10,23 +10,25 @@ import { works, others } from './works.js';
 import { life } from './life.js';
 
 const $ = s => document.querySelector(s), bar = document.querySelector('header'), root = document.documentElement;
+import { icon, name } from './icons.js';
 const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const isAr = () => root.lang === 'ar';
 let current = 0, gallery, tour, leaf;
 const keepLabel = id => has(id) ? (isAr() ? 'في دفتر زيارتي. احذفه' : 'In my notebook. Remove') : (isAr() ? 'أضفه إلى دفتر زيارتي' : 'Add to my visit notebook');
 
+function keepButton(b, id) { b.innerHTML = icon(has(id) ? 'kept' : 'keep'); name(b, keepLabel(id)); b.setAttribute('aria-pressed', has(id)); }
 function caption(i) {
   current = i; const w = works[i], a = isAr();
   $('#w-title').textContent = a ? w.ar : w.en;
   $('#w-meta').textContent = [w.year && (a ? ar(w.year) : w.year), a ? w.mar : w.men].filter(Boolean).join(a ? '، ' : ', ');
   $('#w-text').textContent = a ? w.tar : w.ten;
-  $('#w-keep').textContent = keepLabel(w.id);
+  keepButton($('#w-keep'), w.id);
   document.querySelectorAll('#index button').forEach((b, k) => { if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
 }
 function labels() {
   const a = isAr();
   document.querySelectorAll('#index button').forEach((b, i) => { b.textContent = a ? works[i].ar : works[i].en; });
-  document.querySelectorAll('[data-label-ar]').forEach(e => e.setAttribute('aria-label', a ? e.dataset.labelAr : e.dataset.labelEn));
+  document.querySelectorAll('[data-label-ar]').forEach(e => { const t = a ? e.dataset.labelAr : e.dataset.labelEn; if (e.matches('button')) name(e, t); else e.setAttribute('aria-label', t); });
   document.title = a ? 'محمود مختار' : 'Mahmoud Mokhtar';
   caption(current); tour?.write(); leaf?.(); sayLabel(); sayWhere();
 }
@@ -67,7 +69,7 @@ $('#next').onclick = () => gallery?.step(1);
 $('#w-keep').onclick = () => flip(works[current].id);
 onChange(() => caption(current));
 leaf = notebook($('#visit'), () => root.lang === 'ar' ? 'ar' : 'en');
-const sayBtn = $('#sound'); function sayLabel() { const o = sayBtn.getAttribute('aria-pressed') === 'true'; sayBtn.textContent = isAr() ? (o ? 'أسكت الصوت' : 'شغّل الصوت') : (o ? 'Sound off' : 'Sound on'); }
+const sayBtn = $('#sound'); function sayLabel() { const o = sayBtn.getAttribute('aria-pressed') === 'true'; name(sayBtn, isAr() ? 'الصوت' : 'Sound'); sayBtn.innerHTML = icon(o ? 'sound' : 'mute'); }
 sayBtn.onclick = () => { sayBtn.setAttribute('aria-pressed', toggle()); sayLabel(); };
 const menu = $('#chapters'), links = [...menu.querySelectorAll('li a')], pics = [...menu.querySelectorAll('.stage img')];
 function preview(i) {
@@ -96,7 +98,7 @@ addEventListener('scroll', tint, { passive: true }); tint();
 
 stone($('#block'), $('#block canvas'));
 wind($('#khamaseen'), $('#khamaseen canvas'));
-tour = museum($('#museum'), () => root.lang === 'ar' ? 'ar' : 'en', id => gallery?.go(works.findIndex(w => w.id === id)), { label: keepLabel, flip }); tour.write();
+tour = museum($('#museum'), () => root.lang === 'ar' ? 'ar' : 'en', id => gallery?.go(works.findIndex(w => w.id === id)), { button: keepButton, flip }); tour.write();
 dawn($('#awakening'), $('#awakening canvas'));
 streets($('#streets'), $('#streets canvas'));
 gallery = await room($('#works'), $('#works canvas'), caption);
