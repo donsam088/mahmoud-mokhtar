@@ -5,12 +5,12 @@ import { still } from './gl.js';
 const L = (ar, en) => ({ ar, en });
 const cities = {
   cairo: { focus: [330, 30, 640, 910], words: [[L('النيل', 'The Nile'), 672, 560], [L('الجيزة', 'Giza'), 200, 640]], stops: [
-    { at: [419, 865], img: 'nahda', h: 64, name: L('نهضة مصر', 'Egypt’s Awakening'), text: L('أمام جامعة القاهرة. أفضل وقت للزيارة هو الصباح الباكر.', 'Before Cairo University. Go early, while the sun is low.'), go: L('٢٫٢ كم، نحو نصف ساعة', '2.2 km, about half an hour'), geo: '30.02829/31.21587' },
-    { at: [696, 327], img: 'khamaseen', h: 40, name: L('متحف محمود مختار', 'Mahmoud Mokhtar Museum'), text: L('في حديقة الحرية. يضم «الخماسين» وضريح مختار.', 'In Hurriya Garden. Khamaseen is here, and so is he.'), go: L('كيلومتر واحد', '1 km'), geo: '30.04043/31.22306' },
-    { at: [852, 194], img: 'saad-cairo', h: 62, name: L('سعد زغلول', 'Saad Zaghloul'), text: L('أمام دار الأوبرا. دُر حول القاعدة لترى نقوش الفلاحين والعمال.', 'Walk round the base to see the people’s faces.'), go: L('٦٠٠ متر', '600 m'), geo: '30.04343/31.22711' },
-    { at: [697, 221], img: 'bride', h: 44, name: L('عروس النيل', 'Bride of the Nile'), text: L('في متحف الفن المصري الحديث.', 'In the Museum of Modern Egyptian Art.'), geo: '30.04281/31.22308' }] },
+    { at: [419, 865], img: 'nahda-s', h: 64, name: L('نهضة مصر', 'Egypt’s Awakening'), text: L('أمام جامعة القاهرة. اذهب في الصباح الباكر، قبل الزحام.', 'Before Cairo University. Go early, while the sun is low.'), go: L('٢٫٢ كم، نحو نصف ساعة', '2.2 km, about half an hour'), geo: '30.02829/31.21587' },
+    { at: [696, 327], img: 'khamaseen-s', h: 40, name: L('متحف محمود مختار', 'Mahmoud Mokhtar Museum'), text: L('في حديقة الحرية. يضم «الخماسين» وضريح مختار.', 'In Hurriya Garden. Khamaseen is here, and so is he.'), go: L('كيلومتر واحد', '1 km'), geo: '30.04043/31.22306' },
+    { at: [852, 194], img: 'saad-cairo', h: 62, name: L('سعد زغلول', 'Saad Zaghloul'), text: L('أمام دار الأوبرا. دُر حول القاعدة، فالناس المنقوشون عليها نصف الحكاية.', 'Walk round the base to see the people’s faces.'), go: L('٦٠٠ متر', '600 m'), geo: '30.04343/31.22711' },
+    { at: [697, 221], img: 'bride-s', h: 44, name: L('عروس النيل', 'Bride of the Nile'), text: L('في متحف الفن المصري الحديث.', 'In the Museum of Modern Egyptian Art.'), geo: '30.04281/31.22308' }] },
   alex: { focus: [120, 70, 760, 330], words: [[L('الميناء الشرقي', 'Eastern Harbour'), 330, 110]], stops: [
-    { at: [225, 337], img: 'saad-alexandria', h: 88, name: L('سعد زغلول', 'Saad Zaghloul'), text: L('محطة الرمل، أمام البحر. أفضل وقت للزيارة قبل الغروب.', 'Raml Station, facing the sea. Go just before sunset.'), go: L('١٫٧ كم، نحو ٢٠ دقيقة', '1.7 km, about 20 minutes'), geo: '31.20091/29.89940' },
+    { at: [225, 337], img: 'saad-alexandria', h: 88, name: L('سعد زغلول', 'Saad Zaghloul'), text: L('محطة الرمل، ووجهه إلى البحر. اذهب قبل الغروب بساعة.', 'Raml Station, facing the sea. Go just before sunset.'), go: L('١٫٧ كم، نحو ٢٠ دقيقة', '1.7 km, about 20 minutes'), geo: '31.20091/29.89940' },
     { at: [761, 239], img: 'keeper', h: 70, name: L('كاتمة الأسرار', 'The Secret Keeper'), text: L('في حديقة الشلالات. العلامة تحدد الحديقة، لا موضع التمثال بدقة.', 'In Shalalat Garden. The marker shows the garden, not the exact spot.'), geo: '31.20311/29.91347' }] },
 };
 export function maps(root, lang) {

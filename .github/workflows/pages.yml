@@ -18,6 +18,11 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Stamp scripts and styles so browsers never mix versions
+        run: |
+          V=${GITHUB_SHA::8}
+          sed -i -E "s#(from '\./[a-z]+\.js)'#\1?v=$V'#g" js/*.js
+          sed -i -E "s#(href=\"style\.css|src=\"js/main\.js)\"#\1?v=$V\"#g" index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
